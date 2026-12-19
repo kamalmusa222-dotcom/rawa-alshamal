@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر روع الشمال | خدمات الصيانة والنظافة</title>
+<meta name="description" content="متجر مؤسسة روع الشمال للصيانة والنظافة: تنظيف المنازل والفلل، غسيل الكنب والسجاد، تنظيف الخزانات، صيانة المكيفات والسباكة والكهرباء. احجز خدمتك أونلاين.">
+<meta name="theme-color" content="#0a1a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2338bdf8'/><stop offset='1' stop-color='%2316a34a'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='url(%23g)'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Tahoma' font-weight='bold'>ر</text></svg>">
+<style>
+:root{
+  --ink:#0a1a3a; --ink-2:#13294f; --ink-3:#1e3a6e;
+  --teal:#0284c7; --teal-2:#38bdf8; --teal-soft:#e0f2fe;
+  --coral:#16a34a; --coral-2:#4ade80; --coral-soft:#dcfce7;
+  --bg:#f5f9fc; --card:#ffffff; --line:#e2eaf2; --muted:#64748b; --text:#1e293b;
+  --grad:linear-gradient(135deg,var(--teal-2),var(--coral));
+  --r:22px; --shadow:0 10px 30px -12px rgba(10,26,58,.18); --shadow-lg:0 30px 60px -20px rgba(10,26,58,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img,svg{display:block}
+.container{width:min(1200px,92%);margin-inline:auto}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+section{padding:96px 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:14px;font-weight:800;font-size:1rem;transition:.25s}
+.btn svg{width:20px;height:20px}
+.btn-main{background:var(--grad);color:#fff;box-shadow:0 12px 28px -10px rgba(22,163,74,.6)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 18px 34px -10px rgba(22,163,74,.7)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--ink-3)}
+
+/* announcement */
+.announce{background:var(--ink);color:#e0f2fe;font-size:.88rem;text-align:center;padding:8px 12px;font-weight:500}
+.announce b{color:var(--coral-2)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(245,249,252,.85);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+.nav.scrolled{border-color:var(--line);box-shadow:0 6px 20px -14px rgba(0,0,0,.25)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:48px;height:48px;border-radius:15px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.6rem;box-shadow:0 10px 20px -8px rgba(2,132,199,.7);position:relative}
+.brand-mark::after{content:"";position:absolute;inset:3px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35)}
+.brand-text strong{display:block;font-size:1.02rem;font-weight:800;color:var(--ink);line-height:1.3}
+.brand-text small{color:var(--muted);font-size:.8rem}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{padding:9px 14px;border-radius:10px;font-weight:600;color:var(--ink-2);font-size:.96rem;transition:.2s}
+.nav-links a:hover{background:var(--teal-soft);color:var(--teal)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.cart-btn{position:relative;width:48px;height:48px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;transition:.2s}
+.cart-btn:hover{transform:translateY(-2px)}
+.cart-btn svg{width:22px;height:22px}
+.cart-count{position:absolute;top:-6px;left:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--coral);color:#fff;font-size:.78rem;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg);transform:scale(0);transition:.3s cubic-bezier(.3,1.6,.5,1)}
+.cart-count.show{transform:scale(1)}
+.cart-btn.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.15) rotate(-6deg)}60%{transform:scale(.95)}}
+.menu-btn{display:none;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);place-items:center}
+.menu-btn svg{width:22px;height:22px}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(1200px 500px at 85% -10%,rgba(56,189,248,.35),transparent 60%),radial-gradient(900px 500px at 0% 110%,rgba(22,163,74,.28),transparent 60%),var(--ink);color:#fff;padding:90px 0 120px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);font-size:.88rem;font-weight:600;color:#e0f2fe}
+.pill i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.7rem);font-weight:900;line-height:1.25;margin:22px 0 18px}
+.hero h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.15rem;color:#cbd5e1;max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 34px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;color:#cbd5e1;font-size:.92rem}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{width:20px;height:20px;color:var(--teal-2)}
+
+/* hero showcase */
+.showcase{position:relative;height:460px}
+.sc-card{position:absolute;background:rgba(255,255,255,.96);color:var(--text);border-radius:22px;box-shadow:var(--shadow-lg)}
+.sc-main{inset:20px 30px 60px 0;padding:22px;animation:float 6s ease-in-out infinite}
+.sc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sc-top b{font-weight:800;color:var(--ink)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#e2e8f0}.dots i:first-child{background:#f87171}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#34d399}
+.sc-items{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sc-item{border:1px solid var(--line);border-radius:16px;padding:12px}
+.sc-thumb{height:74px;border-radius:12px;margin-bottom:10px;display:grid;place-items:center;color:#fff}
+.sc-thumb svg{width:30px;height:30px}
+.sc-item b{display:block;font-size:.9rem;color:var(--ink)}
+.sc-item small{color:var(--coral);font-weight:800}
+.sc-total{margin-top:14px;display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-weight:700}
+.sc-total span:last-child{color:var(--coral-2);font-weight:900}
+.sc-badge{bottom:10px;left:-10px;padding:14px 18px;display:flex;align-items:center;gap:12px;animation:float 6s ease-in-out infinite reverse}
+.sc-badge .ic{width:44px;height:44px;border-radius:12px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center}
+.sc-badge .ic svg{width:24px;height:24px}
+.sc-badge b{display:block;color:var(--ink);font-size:.95rem}
+.sc-badge small{color:var(--muted);font-size:.8rem}
+.sc-pay{top:0;left:-20px;padding:10px 14px;display:flex;gap:8px;animation:float 7s ease-in-out infinite}
+.chip{padding:5px 10px;border-radius:8px;background:#f1f5f9;font-size:.78rem;font-weight:800;color:var(--ink-2)}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* stats */
+.stats{margin-top:-60px;position:relative;z-index:2}
+.stats-in{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);padding:26px 10px}
+.stat{text-align:center;padding:6px 10px;border-inline-start:1px solid var(--line)}
+.stat:first-child{border:0}
+.stat b{display:block;font-size:2rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.92rem}
+
+/* section heads */
+.sec-head{text-align:center;max-width:720px;margin:0 auto 46px}
+.eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--coral-soft);color:#15803d;font-weight:800;font-size:.85rem;margin-bottom:14px}
+.sec-head h2{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:900;color:var(--ink);line-height:1.35}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:1.05rem}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:36px}
+.filters button{padding:10px 20px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;color:var(--ink-2);transition:.2s}
+.filters button:hover{border-color:var(--teal-2)}
+.filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* products */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.product{background:var(--card);border-radius:var(--r);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:.35s}
+.product:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+.product.hide{display:none}
+.p-media{position:relative;height:170px;display:grid;place-items:center;color:#fff;overflow:hidden}
+.p-media::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12);top:-120px;left:-60px}
+.p-media::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.1);bottom:-80px;right:-30px}
+.p-media svg{width:62px;height:62px;position:relative;z-index:1;filter:drop-shadow(0 8px 16px rgba(0,0,0,.2));transition:.4s}
+.product:hover .p-media svg{transform:scale(1.1) rotate(-4deg)}
+.g1{background:linear-gradient(135deg,#0284c7,#2563eb)}
+.g2{background:linear-gradient(135deg,#16a34a,#0d9488)}
+.g3{background:linear-gradient(135deg,#06b6d4,#3b82f6)}
+.g4{background:linear-gradient(135deg,#0a1a3a,#1e3a6e)}
+.g5{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.g6{background:linear-gradient(135deg,#8b5cf6,#6366f1)}
+.p-tag{position:absolute;top:14px;right:14px;z-index:2;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.78rem;font-weight:800}
+.p-tag.hot{background:#fff;color:#15803d}
+.p-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.p-cat{font-size:.82rem;color:var(--teal);font-weight:800}
+.p-body h3{font-size:1.2rem;font-weight:800;color:var(--ink);margin:4px 0 8px}
+.p-body p{color:var(--muted);font-size:.95rem}
+.p-feat{list-style:none;margin:14px 0 18px;display:grid;gap:7px}
+.p-feat li{display:flex;gap:8px;font-size:.92rem;align-items:flex-start}
+.p-feat li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:6px;background:var(--teal-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.p-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px dashed var(--line)}
+.p-price small{display:block;color:var(--muted);font-size:.78rem}
+.p-price b{font-size:1.55rem;font-weight:900;color:var(--ink)}
+.p-price b.q{font-size:1.05rem}
+.p-price .cur{font-size:.85rem;color:var(--muted);font-weight:700;margin-inline-start:4px}
+.add{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;font-size:.92rem;transition:.25s;white-space:nowrap}
+.add svg{width:18px;height:18px}
+.add:hover{background:var(--teal)}
+.add.added{background:var(--teal-soft);color:var(--teal)}
+.note{text-align:center;color:var(--muted);font-size:.92rem;margin-top:28px}
+
+/* steps */
+.steps-sec{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{position:relative;padding:28px 22px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);text-align:center}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;right:50%;transform:translateX(50%);width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font-weight:900;display:grid;place-items:center;box-shadow:0 6px 14px -4px rgba(22,163,74,.6)}
+.step .ic{width:60px;height:60px;border-radius:18px;margin:8px auto 14px;display:grid;place-items:center;background:#fff;color:var(--teal);box-shadow:var(--shadow)}
+.step .ic svg{width:28px;height:28px}
+.step h3{font-size:1.08rem;font-weight:800;color:var(--ink);margin-bottom:6px}
+.step p{color:var(--muted);font-size:.93rem}
+
+/* why */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.why-card{padding:28px;border-radius:var(--r);background:#fff;border:1px solid var(--line);transition:.3s}
+.why-card:hover{border-color:var(--teal-2);transform:translateY(-4px)}
+.why-card .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:var(--coral-soft);color:var(--coral);margin-bottom:16px}
+.why-card .ic svg{width:26px;height:26px}
+.why-card h3{font-size:1.1rem;font-weight:800;color:var(--ink);margin-bottom:6px}
+.why-card p{color:var(--muted);font-size:.95rem}
+
+/* faq */
+.faq-list{max-width:820px;margin:auto;display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 22px;transition:.2s}
+details[open]{border-color:var(--teal-2);box-shadow:var(--shadow)}
+summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:800;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:10px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-size:1.3rem;transition:.3s}
+details[open] summary::after{transform:rotate(45deg);background:var(--coral-soft);color:var(--coral)}
+details p{padding:0 0 18px;color:var(--muted)}
+
+/* legal */
+.legal{background:#fff}
+.legal-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.panel{padding:30px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line)}
+.panel h3{display:flex;align-items:center;gap:10px;font-size:1.2rem;font-weight:800;color:var(--ink);margin-bottom:6px}
+.panel h3 svg{width:26px;height:26px;color:var(--teal)}
+.panel > p{color:var(--muted);margin-bottom:16px}
+.c-steps{list-style:none;counter-reset:c;display:grid;gap:12px}
+.c-steps li{counter-increment:c;display:flex;gap:12px;align-items:flex-start}
+.c-steps li::before{content:counter(c);flex:none;width:28px;height:28px;border-radius:9px;background:var(--ink);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.85rem;margin-top:2px}
+.c-steps a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.data-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.data-table th,.data-table td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.data-table th{color:var(--muted);font-weight:600;width:40%}
+.data-table td{color:var(--ink);font-weight:700}
+.verified{margin-inline-start:8px;font-size:.78rem;color:#16a34a;background:#dcfce7;padding:2px 8px;border-radius:999px}
+
+/* cta */
+.cta{padding:0 0 96px;background:#fff}
+.cta-in{border-radius:28px;background:radial-gradient(600px 300px at 100% 0,rgba(56,189,248,.4),transparent 60%),radial-gradient(500px 300px at 0 100%,rgba(22,163,74,.35),transparent 60%),var(--ink);color:#fff;padding:52px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta-in h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900}
+.cta-in p{color:#cbd5e1}
+
+/* footer */
+footer{background:var(--ink);color:#cbd5e1;padding:70px 0 24px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px}
+footer .brand-text strong{color:#fff}
+footer .brand-text small{color:#94a3b8}
+footer p{margin-top:16px;font-size:.94rem}
+footer h4{color:#fff;font-size:1.02rem;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:9px;font-size:.94rem}
+footer ul a:hover,footer ul button:hover{color:var(--coral-2)}
+.pay-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pay-row span{padding:6px 12px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:.8rem;font-weight:800;color:#e2e8f0}
+.foot-bottom{margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.88rem;color:#94a3b8}
+
+/* floating */
+.wa-float{position:fixed;bottom:22px;left:22px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(37,211,102,.7);transition:.25s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px}
+.to-top{position:fixed;bottom:22px;right:22px;z-index:40;width:48px;height:48px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top svg{width:20px;height:20px}
+
+/* cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(10,26,58,.55);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:.3s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(440px,100%);background:#fff;z-index:90;display:flex;flex-direction:column;transform:translateX(-105%);transition:.4s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow-lg)}
+.drawer.open{transform:none}
+.dr-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dr-head h3{font-weight:900;color:var(--ink);font-size:1.2rem}
+.x{width:38px;height:38px;border-radius:11px;background:var(--bg);font-size:1.4rem;line-height:1;display:grid;place-items:center}
+.dr-body{flex:1;overflow:auto;padding:18px 22px}
+.empty{text-align:center;padding:40px 10px;color:var(--muted)}
+.empty .ic{width:84px;height:84px;margin:0 auto 14px;border-radius:24px;background:var(--bg);display:grid;place-items:center;color:var(--teal)}
+.empty .ic svg{width:40px;height:40px}
+.c-item{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+.c-thumb{width:52px;height:52px;border-radius:14px;flex:none;display:grid;place-items:center;color:#fff}
+.c-thumb svg{width:24px;height:24px}
+.c-info{flex:1;min-width:0}
+.c-info b{display:block;color:var(--ink);font-size:.95rem;line-height:1.4}
+.c-info small{color:var(--coral);font-weight:800}
+.c-del{width:34px;height:34px;border-radius:10px;color:#ef4444;display:grid;place-items:center}
+.c-del:hover{background:#fee2e2}
+.c-del svg{width:18px;height:18px}
+.checkout{margin-top:18px;display:grid;gap:12px}
+.checkout h4{font-weight:800;color:var(--ink)}
+.field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:5px;color:var(--ink-2)}
+.field input,.field textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);font:inherit;background:var(--bg);transition:.2s}
+.field input:focus,.field textarea:focus{outline:0;border-color:var(--teal-2);background:#fff;box-shadow:0 0 0 4px rgba(56,189,248,.15)}
+.field textarea{min-height:80px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.88rem}
+.check input{margin-top:6px;accent-color:var(--teal);width:16px;height:16px}
+.check a{color:var(--teal);font-weight:700;cursor:pointer;text-decoration:underline}
+.dr-foot{padding:18px 22px;border-top:1px solid var(--line);background:var(--bg)}
+.sum{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}
+.sum b{font-size:1.3rem;font-weight:900;color:var(--ink)}
+.sum-note{font-size:.8rem;color:var(--muted);margin-bottom:12px}
+.dr-foot .btn{width:100%}
+.hint{font-size:.85rem;text-align:center;margin-top:8px;min-height:1.2em}
+
+.g7{background:linear-gradient(135deg,#ef4444,#f97316)}
+.g8{background:linear-gradient(135deg,#14b8a6,#22c55e)}
+.products{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1200px){.products{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1020px){.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.products{grid-template-columns:1fr}}
+.p-media{height:150px}
+
+/* toast */
+.toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;z-index:100;opacity:0;pointer-events:none;transition:.35s;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-lg)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:20px;height:20px;color:var(--teal-2)}
+
+/* dialogs */
+dialog{border:0;border-radius:22px;width:min(680px,92vw);max-height:85vh;padding:0;box-shadow:var(--shadow-lg);margin:auto}
+dialog::backdrop{background:rgba(10,26,58,.6);backdrop-filter:blur(3px)}
+.modal-head{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
+.modal-head h3{font-weight:900;color:var(--ink)}
+.modal-body{padding:20px 24px 28px;color:#334155}
+.modal-body h4{color:var(--ink);margin:16px 0 4px}
+.modal-body ul{padding-inline-start:20px}
+.upd{font-size:.85rem;color:var(--muted)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media(max-width:1020px){
+  .hero-in{grid-template-columns:1fr}
+  .showcase{height:420px;max-width:520px;margin:auto;width:100%}
+  .products,.why-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);row-gap:36px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+  .nav-links{position:fixed;top:76px;right:0;left:0;flex-direction:column;background:#fff;padding:14px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:.35s;z-index:-1}
+  .nav-links.open{transform:none}
+  .menu-btn{display:grid}
+  .legal-grid{grid-template-columns:1fr}
+  .stats-in{grid-template-columns:repeat(2,1fr);row-gap:18px}
+  .stat:nth-child(3){border:0}
+}
+@media(max-width:600px){
+  section{padding:72px 0}
+  .brand-text small{display:none}
+  .brand-text strong{font-size:.9rem}
+  .products,.why-grid,.steps,.foot-grid{grid-template-columns:1fr}
+  .showcase{height:380px}
+  .sc-main{inset:30px 0 60px 0}
+  .sc-pay{left:0}
+  .sc-badge{left:0}
+  .cta-in{padding:34px 24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="announce">✨ معاينة <b>مجانية</b> للعقود والمشاريع الكبيرة — وتأكيد السعر قبل التنفيذ</div>
+
+<!-- ================== Nav ================== -->
+<header class="nav" id="nav">
+  <div class="container nav-in">
+    <a href="#home" class="brand">
+      <div class="brand-mark">ر</div>
+      <div class="brand-text"><strong>مؤسسة روع الشمال</strong><small>للصيانة والنظافة – احجز أونلاين</small></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#store">الخدمات</a></li>
+      <li><a href="#how">طريقة الحجز</a></li>
+      <li><a href="#faq">الأسئلة الشائعة</a></li>
+      <li><a href="#contact">تواصل معنا</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartBtn" aria-label="سلة الحجز">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================== Hero ================== -->
+<section class="hero" id="home">
+  <div class="container hero-in">
+    <div>
+      <span class="pill"><i></i> نستقبل حجوزاتك الآن – حائل وما حولها</span>
+      <h1>بيت نظيف وأجهزة تعمل… <span class="hl">احجزها بضغطة زر</span></h1>
+      <p class="lead">تنظيف المنازل والفلل، غسيل الكنب والسجاد، تنظيف الخزانات، وصيانة المكيفات والسباكة والكهرباء — فريق مدرّب، مواد آمنة، ومواعيد تناسبك.</p>
+      <div class="hero-cta">
+        <a href="#store" class="btn btn-main">احجز خدمتك
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        <a href="#" data-wa class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg> اطلب معاينة</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 9-8 10-4.6-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg> منشأة مسجّلة رسمياً</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7C7 8 5 11 5 14a7 7 0 0014 0c0-3-2-6-7-11.3z"/></svg> مواد تنظيف آمنة</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1015.5-6.3L21 3v6h-6"/></svg> ضمان إعادة الخدمة</span>
+      </div>
+    </div>
+
+    <div class="showcase" aria-hidden="true">
+      <div class="sc-card sc-pay"><span class="chip">مدى</span><span class="chip">Apple Pay</span><span class="chip">كاش</span></div>
+      <div class="sc-card sc-main">
+        <div class="sc-top"><b>حجزك</b><div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="sc-items">
+          <div class="sc-item"><div class="sc-thumb g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></div><b>تنظيف شقة</b><small>350 ر.س</small></div>
+          <div class="sc-item"><div class="sc-thumb g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg></div><b>تنظيف مكيف</b><small>99 ر.س</small></div>
+          <div class="sc-item"><div class="sc-thumb g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11V8a3 3 0 013-3h10a3 3 0 013 3v3M2 11h20v6H2zM5 17v2M19 17v2"/></svg></div><b>غسيل كنب</b><small>150 ر.س</small></div>
+          <div class="sc-item"><div class="sc-thumb g5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7C7 8 5 11 5 14a7 7 0 0014 0c0-3-2-6-7-11.3z"/></svg></div><b>تنظيف خزان</b><small>250 ر.س</small></div>
+        </div>
+        <div class="sc-total"><span>الإجمالي التقديري</span><span>849 ر.س</span></div>
+      </div>
+      <div class="sc-card sc-badge"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg></div><div><b>تم تأكيد موعدك</b><small>الفريق في الطريق إليك</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="container">
+    <div class="stats-in reveal">
+      <div class="stat"><b data-count="8">0</b><span>خدمات صيانة ونظافة</span></div>
+      <div class="stat"><b data-count="24" data-suffix=" ساعة">0</b><span>لتأكيد موعدك</span></div>
+      <div class="stat"><b data-count="48" data-suffix=" ساعة">0</b><span>ضمان إعادة التنظيف</span></div>
+      <div class="stat"><b data-count="100" data-suffix="%">0</b><span>مواد آمنة على الأسرة</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================== Store ================== -->
+<section id="store">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">خدماتنا</span>
+      <h2>اختر الخدمة وأضفها إلى سلة الحجز</h2>
+      <p>أسعار تبدأ منها، ونؤكد لك السعر النهائي حسب المساحة أو عدد الوحدات قبل التنفيذ.</p>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="active" data-f="all">الكل</button>
+      <button data-f="clean">النظافة</button>
+      <button data-f="fix">الصيانة</button>
+      <button data-f="sub">عقود المنشآت</button>
+    </div>
+
+    <div class="products" id="products"></div>
+    <p class="note reveal">الأسعار بالريال السعودي وهي أسعار بداية؛ السعر النهائي يُحدَّد حسب المساحة وعدد الوحدات وحالة الموقع، ويُؤكَّد معك قبل التنفيذ. قطع الغيار تُحتسب بشكل مستقل بعد موافقتك.</p>
+  </div>
+</section>
+
+<!-- ================== How ================== -->
+<section class="steps-sec" id="how">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">طريقة الحجز</span>
+      <h2>أربع خطوات وبيتك يلمع</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/></svg></div><h3>اختر الخدمة</h3><p>أضف الخدمات التي تحتاجها إلى سلة الحجز.</p></div>
+      <div class="step reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>حدّد الموعد</h3><p>اكتب الحي والتاريخ المناسب وأرسل الطلب عبر واتساب.</p></div>
+      <div class="step reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div><h3>نؤكد السعر والموعد</h3><p>نتواصل معك خلال 24 ساعة لتأكيد التفاصيل.</p></div>
+      <div class="step reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-4.9 3.6 1.9-5.8L4 8.8h6.1z"/></svg></div><h3>ننفّذ وتقيّم</h3><p>يصل الفريق في موعده، وتدفع بعد إنجاز الخدمة.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== Why ================== -->
+<section id="why">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">لماذا روع الشمال</span>
+      <h2>خدمة تثق بها داخل بيتك ومنشأتك</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg></div><h3>فريق مدرّب</h3><p>عمالة نظامية مدرّبة على أعمال التنظيف والصيانة بأمانة واحترافية.</p></div>
+      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7C7 8 5 11 5 14a7 7 0 0014 0c0-3-2-6-7-11.3z"/></svg></div><h3>مواد آمنة</h3><p>منظفات ومعقمات آمنة على الأطفال وكبار السن والحيوانات الأليفة.</p></div>
+      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>معدات حديثة</h3><p>أجهزة غسيل بالبخار والضغط وأدوات صيانة متخصصة.</p></div>
+      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>التزام بالمواعيد</h3><p>نصل في الموعد المتفق عليه ونبلغك مسبقاً بأي تغيير.</p></div>
+      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><h3>ادفع بعد الخدمة</h3><p>الدفع بعد إنجاز العمل ورضاك: مدى، Apple Pay، تحويل أو نقداً.</p></div>
+      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1015.5-6.3L21 3v6h-6"/></svg></div><h3>ضمان الرضا</h3><p>لم تعجبك النتيجة؟ نعيد تنظيف المنطقة مجاناً إذا أبلغتنا خلال 48 ساعة.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== FAQ ================== -->
+<section id="faq" style="background:#fff">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">الأسئلة الشائعة</span>
+      <h2>كل ما تحتاج معرفته قبل الحجز</h2>
+    </div>
+    <div class="faq-list">
+      <details class="reveal" open><summary>هل أدفع عند إرسال الحجز؟</summary><p>لا. إرسال الحجز لا يتطلب أي دفع؛ نتواصل معك لتأكيد السعر والموعد، والدفع يكون بعد إنجاز الخدمة.</p></details>
+      <details class="reveal"><summary>كيف يُحدَّد السعر النهائي؟</summary><p>حسب المساحة وعدد الغرف أو الوحدات وحالة الموقع. الأسعار المعروضة أسعار بداية، ونؤكد السعر النهائي معك قبل البدء، ولا نضيف أي مبلغ دون موافقتك.</p></details>
+      <details class="reveal"><summary>هل تحضرون المواد والمعدات؟</summary><p>نعم، يحضر الفريق جميع مواد التنظيف والمعدات اللازمة. أما قطع الغيار في أعمال الصيانة فتُحتسب بشكل مستقل بعد موافقتك.</p></details>
+      <details class="reveal"><summary>ما المناطق التي تخدمونها؟</summary><p>نخدم مدينة حائل والمناطق القريبة منها، ويمكنك التواصل معنا للتأكد من تغطية حيّك.</p></details>
+      <details class="reveal"><summary>هل يمكنني إلغاء الحجز أو تغيير الموعد؟</summary><p>نعم، مجاناً إذا أبلغتنا قبل الموعد بـ 12 ساعة على الأقل، وفق <a data-open="refund" href="#" style="color:var(--teal);font-weight:700">سياسة الإلغاء والاسترجاع</a>.</p></details>
+      <details class="reveal"><summary>هل تقدّمون عقوداً للشركات والمنشآت؟</summary><p>نعم، نقدّم عقود نظافة وصيانة دورية شهرية أو سنوية للمكاتب والمحلات والعمائر، بعد معاينة مجانية للموقع.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================== Legal ================== -->
+<section class="legal" id="contact" style="padding-top:0">
+  <div class="container legal-grid">
+    <div class="panel reveal">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M12 7v4M12 14h.01"/></svg> الشكاوى وحماية المستهلك</h3>
+      <p>نلتزم بمعالجة أي ملاحظة بسرعة وشفافية.</p>
+      <ol class="c-steps">
+        <li><span>أرسل شكواك عبر الواتساب <a data-wa href="#"><span class="ltr" data-phone-text></span></a><span data-email-wrap> أو البريد <a data-mail data-email-text href="#"></a></span>، مع ذكر رقم الجوال وتاريخ الخدمة.</span></li>
+        <li><span>نؤكد الاستلام ونرد خلال <strong>3 أيام عمل</strong> كحد أقصى.</span></li>
+        <li><span>عند عدم الرضا يحق لك التصعيد لوزارة التجارة عبر <a href="https://mc.gov.sa" target="_blank" rel="noopener">«بلاغ تجاري»</a>.</span></li>
+        <li><span>بياناتك محمية وفق <a data-open="privacy" href="#">سياسة الخصوصية</a>.</span></li>
+      </ol>
+    </div>
+    <div class="panel reveal">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h4"/></svg> البيانات الرسمية للمنشأة</h3>
+      <p>وفق متطلبات نظام التجارة الإلكترونية.</p>
+      <table class="data-table">
+        <tr><th>اسم المنشأة (حسب السجل)</th><td>مؤسسة روع الشمال للصيانة والنظافة</td></tr>
+        <tr><th>نوع الكيان</th><td>مؤسسة فردية</td></tr>
+        <tr><th>الرقم الوطني الموحد</th><td><span class="ltr">7042459607</span><span class="verified">● نشط</span></td></tr>
+        <tr><th>تاريخ الإصدار</th><td><span class="ltr">09/11/2024</span></td></tr>
+        <tr><th>النشاط</th><td>الصيانة والنظافة العامة</td></tr>
+        <tr><th>العنوان الوطني</th><td data-address-text></td></tr>
+        <tr><th>ضريبة القيمة المضافة</th><td>غير مسجّلة – لا تُضاف ضريبة</td></tr>
+        <tr><th>الجوال / واتساب</th><td><span class="ltr" data-phone-text></span></td></tr>
+        <tr data-email-wrap><th>البريد الإلكتروني</th><td><span class="ltr" data-email-text></span></td></tr>
+        <tr><th>أوقات العمل</th><td>السبت – الخميس، 8 ص – 8 م</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="container">
+    <div class="cta-in reveal">
+      <div><h2>جاهز لبيت أنظف وأجهزة تعمل بكفاءة؟</h2><p>احجز الآن وادفع بعد إنجاز الخدمة.</p></div>
+      <a href="#store" class="btn btn-main">احجز خدمتك</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================== Footer ================== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#home" class="brand"><div class="brand-mark">ر</div><div class="brand-text"><strong>مؤسسة روع الشمال</strong><small>للصيانة والنظافة – احجز أونلاين</small></div></a>
+        <p>متجر إلكتروني لحجز خدمات الصيانة والنظافة للمنازل والمنشآت في حائل وما حولها.</p>
+        <div class="pay-row"><span>مدى</span><span>VISA</span><span>Apple Pay</span><span>تحويل بنكي</span><span>نقداً</span></div>
+      </div>
+      <div>
+        <h4>الخدمات</h4>
+        <ul>
+          <li><a href="#store">جميع الخدمات</a></li>
+          <li><a href="#how">طريقة الحجز</a></li>
+          <li><a href="#faq">الأسئلة الشائعة</a></li>
+          <li><button data-cart-open>سلة الحجز</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>السياسات</h4>
+        <ul>
+          <li><button data-open="terms">الشروط والأحكام</button></li>
+          <li><button data-open="privacy">سياسة الخصوصية</button></li>
+          <li><button data-open="refund">الإلغاء والاسترجاع</button></li>
+          <li><button data-open="payment">الدفع والتعاقد</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li><a data-wa href="#"><span class="ltr" data-phone-text></span></a></li>
+          <li data-email-wrap><a data-mail href="#" data-email-text></a></li>
+          <li data-address-text></li>
+          <li>السبت – الخميس، 8 ص – 8 م</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>جميع الحقوق محفوظة © <span id="year">2026</span> مؤسسة روع الشمال للصيانة والنظافة</span>
+      <span>الرقم الوطني الموحد: 7042459607</span>
+    </div>
+  </div>
+</footer>
+
+<a data-wa href="#" class="wa-float" aria-label="تواصل عبر واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg></a>
+<button class="to-top" id="toTop" aria-label="العودة للأعلى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<!-- ================== Cart drawer ================== -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="سلة الحجز">
+  <div class="dr-head"><h3>سلة الحجز</h3><button class="x" id="drClose" aria-label="إغلاق">×</button></div>
+  <div class="dr-body">
+    <div id="cartItems"></div>
+    <form class="checkout" id="checkout" novalidate>
+      <h4>بيانات الحجز</h4>
+      <div class="field"><label for="cName">الاسم / اسم المنشأة *</label><input id="cName" required placeholder="مثال: محمد العتيبي"></div>
+      <div class="field"><label for="cPhone">رقم الجوال *</label><input id="cPhone" type="tel" required placeholder="05XXXXXXXX" dir="ltr" style="text-align:right"></div>
+      <div class="field"><label for="cCity">الحي / الموقع *</label><input id="cCity" required placeholder="مثال: حائل – حي الزبارة"></div>
+      <div class="field"><label for="cDate">التاريخ المفضّل</label><input id="cDate" type="date"></div>
+      <div class="field"><label for="cNotes">تفاصيل إضافية</label><textarea id="cNotes" placeholder="مثال: شقة 4 غرف، عدد المكيفات 3، وقت مفضّل بعد العصر..."></textarea></div>
+      <label class="check"><input type="checkbox" id="cAgree"><span>أوافق على <a data-open="terms">الشروط والأحكام</a> و<a data-open="privacy">سياسة الخصوصية</a> و<a data-open="refund">سياسة الاسترجاع</a>.</span></label>
+    </form>
+  </div>
+  <div class="dr-foot">
+    <div class="sum"><span>الإجمالي التقديري</span><b id="cartTotal">0 ر.س</b></div>
+    <p class="sum-note" id="sumNote">لا يُطلب أي دفع الآن — الدفع بعد إنجاز الخدمة.</p>
+    <button class="btn btn-main" id="sendOrder" type="button">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg>
+      إرسال الحجز عبر واتساب</button>
+    <p class="hint" id="hint"></p>
+  </div>
+</aside>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg><span id="toastText"></span></div>
+
+<!-- ================== Policy modals ================== -->
+<dialog id="terms">
+  <div class="modal-head"><h3>الشروط والأحكام</h3><button class="x" data-close aria-label="إغلاق">×</button></div>
+  <div class="modal-body">
+    <p class="upd">آخر تحديث: ديسمبر 2026</p>
+    <p>باستخدامك هذا المتجر أو حجزك لأي من خدماته، فإنك توافق على الشروط التالية الصادرة عن مؤسسة روع الشمال للصيانة والنظافة (الرقم الوطني الموحد 7042459607).</p>
+    <h4>1. الحجز والتأكيد</h4><p>إرسال الحجز من السلة لا يُعد عقداً ملزماً؛ يصبح الحجز مؤكداً بعد اتفاقنا معك على السعر النهائي والموعد.</p>
+    <h4>2. الأسعار</h4><p>الأسعار المعروضة أسعار بداية بالريال السعودي، ويُحدَّد السعر النهائي حسب المساحة وعدد الوحدات وحالة الموقع. قطع الغيار تُحتسب بشكل مستقل بعد موافقة العميل.</p>
+    <h4>3. التزامات العميل</h4><ul><li>تقديم عنوان ومعلومات صحيحة وتسهيل دخول الفريق في الموعد.</li><li>توفير الماء والكهرباء في موقع العمل.</li><li>حفظ المقتنيات الثمينة والمستندات قبل بدء العمل.</li></ul>
+    <h4>4. المسؤولية</h4><p>نلتزم بالعناية الكاملة بممتلكاتك، وفي حال حدوث ضرر ناتج عن خطأ الفريق نتحمل إصلاحه أو تعويضه وفق تقدير عادل. لا نتحمل مسؤولية الأعطال القائمة مسبقاً أو الناتجة عن سوء الاستخدام.</p>
+    <h4>5. النظام الحاكم</h4><p>تخضع هذه الشروط لأنظمة المملكة العربية السعودية، ومنها نظام التجارة الإلكترونية ونظام حماية البيانات الشخصية.</p>
+  </div>
+</dialog>
+<dialog id="privacy">
+  <div class="modal-head"><h3>سياسة الخصوصية</h3><button class="x" data-close aria-label="إغلاق">×</button></div>
+  <div class="modal-body">
+    <p class="upd">آخر تحديث: ديسمبر 2026</p>
+    <h4>البيانات التي نجمعها</h4><p>الاسم، ورقم الجوال، والحي أو الموقع، وتفاصيل الخدمة التي تقدّمها طوعاً عند الحجز. يحفظ المتجر محتوى السلة في متصفحك فقط.</p>
+    <h4>استخدام البيانات</h4><ul><li>التواصل معك لتأكيد الحجز وتنفيذ الخدمة.</li><li>إصدار الفواتير والوفاء بالمتطلبات النظامية.</li><li>إرسال عروض تسويقية فقط بعد موافقتك الصريحة.</li></ul>
+    <h4>حماية البيانات</h4><p>نطبّق إجراءات لحماية بياناتك، ولا نبيعها أو نشاركها مع أي طرف إلا بما يقتضيه تنفيذ الخدمة أو النظام.</p>
+    <h4>حقوقك</h4><p>يحق لك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها بالتواصل معنا، وفق نظام حماية البيانات الشخصية في المملكة.</p>
+  </div>
+</dialog>
+<dialog id="refund">
+  <div class="modal-head"><h3>سياسة الإلغاء والاسترجاع</h3><button class="x" data-close aria-label="إغلاق">×</button></div>
+  <div class="modal-body">
+    <p class="upd">آخر تحديث: ديسمبر 2026</p>
+    <h4>الإلغاء وتغيير الموعد</h4><p>يحق للعميل إلغاء الحجز أو تغيير موعده مجاناً قبل الموعد بـ 12 ساعة على الأقل. عند الإلغاء بعد وصول الفريق قد تُحتسب رسوم زيارة يُبلَّغ بها العميل مسبقاً.</p>
+    <h4>ضمان الرضا</h4><p>إذا لم تكن راضياً عن نتيجة التنظيف، أبلغنا خلال 48 ساعة وسنعيد تنظيف المنطقة المعنية مجاناً. أعمال الصيانة مضمونة لمدة 30 يوماً على المصنعية.</p>
+    <h4>الاسترداد</h4><p>في العقود والخدمات المدفوعة مقدماً، تُعاد المبالغ المستحقة خلال 14 يوماً من اعتماد طلب الاسترجاع، وبنفس وسيلة الدفع الأصلية.</p>
+  </div>
+</dialog>
+<dialog id="payment">
+  <div class="modal-head"><h3>الدفع</h3><button class="x" data-close aria-label="إغلاق">×</button></div>
+  <div class="modal-body">
+    <p class="upd">آخر تحديث: ديسمبر 2026</p>
+    <ul>
+      <li>يُؤكَّد السعر النهائي مع العميل قبل بدء التنفيذ.</li>
+      <li>الدفع بعد إنجاز الخدمة: مدى، فيزا، Apple Pay، تحويل بنكي أو نقداً.</li>
+      <li>عقود المنشآت الدورية تُدفع شهرياً أو حسب ما يُتفق عليه في العقد.</li>
+      <li>تصدر فاتورة لكل عملية دفع.</li>
+      <li>المنشأة غير مسجّلة في ضريبة القيمة المضافة، فلا تُضاف ضريبة على الأسعار.</li>
+    </ul>
+  </div>
+</dialog>
+
+<script>
+/* ===================================================================
+   بيانات التواصل — عدّلها هنا فقط وستتحدث في كل الصفحة
+   (اترك email فارغاً "" لإخفاء البريد)
+   =================================================================== */
+const CONFIG = {
+  phone: "966500000000",
+  phoneDisplay: "+966 50 000 0000",
+  email: "",
+  address: "حائل"
+};
+
+/* ===================== المنتجات ===================== */
+const ICONS = {
+  home:'<path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',
+  sofa:'<path d="M4 11V8a3 3 0 013-3h10a3 3 0 013 3v3M2 11h20v6H2zM5 17v2M19 17v2"/>',
+  drop:'<path d="M12 2.7C7 8 5 11 5 14a7 7 0 0014 0c0-3-2-6-7-11.3z"/>',
+  build:'<path d="M2 20h20M5 20V9l7-5 7 5v11M9 20v-5h6v5"/><path d="M17 4l3-2"/>',
+  ac:'<path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/>',
+  pipe:'<path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+  bolt:'<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>',
+  store:'<path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 01-8 0"/>',
+  doc:'<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h4"/>'
+};
+const PRODUCTS = [
+  {id:"home",  cat:"clean", catName:"النظافة", g:"g1", icon:"home",  name:"تنظيف الشقق والفلل", desc:"تنظيف شامل للغرف والمطابخ ودورات المياه والأرضيات.", feat:["تعقيم المطابخ ودورات المياه","تنظيف النوافذ والأرضيات","مواد ومعدات من الفريق"], price:350, tag:"🔥 الأكثر طلباً"},
+  {id:"sofa",  cat:"clean", catName:"النظافة", g:"g2", icon:"sofa",  name:"غسيل الكنب والسجاد", desc:"غسيل بالبخار يزيل البقع والروائح ويعقّم الأقمشة.", feat:["غسيل بالبخار والشفط","إزالة البقع والروائح","تجفيف سريع"], price:150},
+  {id:"tank",  cat:"clean", catName:"النظافة", g:"g5", icon:"drop",  name:"تنظيف وتعقيم الخزانات", desc:"تنظيف الخزانات العلوية والأرضية وتعقيمها بمواد آمنة.", feat:["شفط الرواسب والطين","تعقيم بمواد معتمدة","فحص التسربات"], price:250},
+  {id:"after", cat:"clean", catName:"النظافة", g:"g4", icon:"build", name:"تنظيف ما بعد البناء والترميم", desc:"إزالة مخلفات الدهان والإسمنت وتجهيز المكان للسكن.", feat:["إزالة بقايا الدهان والجبس","تلميع الأرضيات والزجاج","السعر بعد المعاينة"], price:0},
+  {id:"ac",    cat:"fix",   catName:"الصيانة", g:"g3", icon:"ac",    name:"تنظيف وصيانة المكيفات", desc:"غسيل المكيفات وفحص الأداء والتبريد. السعر لكل وحدة.", feat:["غسيل الفلاتر والوحدة","فحص الغاز والتبريد","مكيفات سبليت وشباك"], price:99, per:"للوحدة"},
+  {id:"plumb", cat:"fix",   catName:"الصيانة", g:"g8", icon:"pipe",  name:"صيانة السباكة", desc:"كشف التسربات وإصلاح الخلاطات والمغاسل وتسليك المجاري.", feat:["كشف وإصلاح التسربات","تركيب وتبديل الأدوات الصحية","قطع الغيار بعد موافقتك"], price:100, per:"للزيارة"},
+  {id:"elec",  cat:"fix",   catName:"الصيانة", g:"g7", icon:"bolt",  name:"صيانة الكهرباء", desc:"إصلاح الأعطال وتركيب الإنارة والأفياش والقواطع.", feat:["تشخيص الأعطال","تركيب الإنارة والأفياش","قطع الغيار بعد موافقتك"], price:100, per:"للزيارة"},
+  {id:"contract", cat:"sub", catName:"عقود المنشآت", g:"g6", icon:"doc", name:"عقود نظافة وصيانة دورية", desc:"عقود شهرية أو سنوية للمكاتب والمحلات والعمائر.", feat:["معاينة مجانية للموقع","زيارات مجدولة","تقرير بعد كل زيارة"], price:0, tag:"للمنشآت"}
+];
+
+const fmt = n => n.toLocaleString("en-US");
+const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
+const priceTxt = p => p.price ? `${fmt(p.price)} ر.س${p.per ? " / " + p.per : ""}` : "بعد المعاينة";
+
+/* contact wiring */
+const waLink = m => `https://wa.me/${CONFIG.phone}${m ? "?text=" + encodeURIComponent(m) : ""}`;
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink("السلام عليكم، أرغب بالاستفسار عن خدمات الصيانة والنظافة."); a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll("[data-phone-text]").forEach(e => e.textContent = CONFIG.phoneDisplay);
+document.querySelectorAll("[data-address-text]").forEach(e => e.textContent = CONFIG.address);
+if (CONFIG.email) {
+  document.querySelectorAll("[data-mail]").forEach(a => a.href = "mailto:" + CONFIG.email);
+  document.querySelectorAll("[data-email-text]").forEach(e => e.textContent = CONFIG.email);
+} else document.querySelectorAll("[data-email-wrap]").forEach(e => e.remove());
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* render products */
+const grid = document.getElementById("products");
+grid.innerHTML = PRODUCTS.map(p => `
+  <article class="product reveal" data-cat="${p.cat}">
+    <div class="p-media ${p.g}">${p.tag ? `<span class="p-tag ${p.id === "home" ? "hot" : ""}">${p.tag}</span>` : ""}${svg(p.icon)}</div>
+    <div class="p-body">
+      <span class="p-cat">${p.catName}</span>
+      <h3>${p.name}</h3>
+      <p>${p.desc}</p>
+      <ul class="p-feat">${p.feat.map(f => `<li>${f}</li>`).join("")}</ul>
+      <div class="p-foot">
+        <div class="p-price">${p.price
+          ? `<small>يبدأ من</small><b>${fmt(p.price)}</b><span class="cur">ر.س${p.per ? " / " + p.per : ""}</span>`
+          : `<small>السعر</small><b class="q">بعد المعاينة</b>`}</div>
+        <button class="add" data-add="${p.id}"></button>
+      </div>
+    </div>
+  </article>`).join("");
+
+/* filters */
+document.getElementById("filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll(".product").forEach(c => c.classList.toggle("hide", b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f));
+});
+
+/* ===================== السلة ===================== */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("rs-cart") || "[]").filter(id => PRODUCTS.some(p => p.id === id)); } catch (e) {}
+const save = () => { try { localStorage.setItem("rs-cart", JSON.stringify(cart)); } catch (e) {} };
+const cartBtn = document.getElementById("cartBtn"), countEl = document.getElementById("cartCount");
+const drawer = document.getElementById("drawer"), overlay = document.getElementById("overlay");
+const ADD_HTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> أضف للسلة`;
+const ADDED_HTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> في السلة`;
+
+function render() {
+  countEl.textContent = cart.length;
+  countEl.classList.toggle("show", cart.length > 0);
+  document.querySelectorAll("[data-add]").forEach(b => {
+    const inCart = cart.includes(b.dataset.add);
+    b.classList.toggle("added", inCart);
+    b.innerHTML = inCart ? ADDED_HTML : ADD_HTML;
+  });
+  const items = cart.map(id => PRODUCTS.find(p => p.id === id));
+  document.getElementById("cartItems").innerHTML = items.length ? items.map(p => `
+    <div class="c-item">
+      <div class="c-thumb ${p.g}">${svg(p.icon)}</div>
+      <div class="c-info"><b>${p.name}</b><small>${priceTxt(p)}</small></div>
+      <button class="c-del" data-del="${p.id}" aria-label="حذف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
+    </div>`).join("")
+    : `<div class="empty"><div class="ic">${svg("store")}</div><b>سلتك فارغة</b><p>أضف خدمة لتبدأ حجزك.</p></div>`;
+  document.getElementById("checkout").style.display = items.length ? "grid" : "none";
+  const total = items.reduce((s, p) => s + p.price, 0);
+  const quoted = items.some(p => !p.price);
+  document.getElementById("cartTotal").textContent = fmt(total) + " ر.س" + (quoted ? " +" : "");
+  document.getElementById("sumNote").textContent = quoted
+    ? "بعض الخدمات تُسعَّر بعد المعاينة. لا يُطلب أي دفع الآن."
+    : "لا يُطلب أي دفع الآن — الدفع بعد إنجاز الخدمة.";
+  document.getElementById("sendOrder").disabled = !items.length;
+  document.getElementById("sendOrder").style.opacity = items.length ? 1 : .5;
+}
+let toastT;
+function toast(msg) {
+  const t = document.getElementById("toast");
+  document.getElementById("toastText").textContent = msg;
+  t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2200);
+}
+grid.addEventListener("click", e => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  const id = b.dataset.add, p = PRODUCTS.find(x => x.id === id);
+  if (cart.includes(id)) { cart = cart.filter(x => x !== id); toast("أُزيلت من الحجز: " + p.name); }
+  else { cart.push(id); toast("أُضيفت للحجز: " + p.name); cartBtn.classList.remove("bump"); void cartBtn.offsetWidth; cartBtn.classList.add("bump"); }
+  save(); render();
+});
+document.getElementById("cartItems").addEventListener("click", e => {
+  const b = e.target.closest("[data-del]"); if (!b) return;
+  cart = cart.filter(x => x !== b.dataset.del); save(); render();
+});
+const openCart = () => { drawer.classList.add("open"); overlay.classList.add("open"); };
+const closeCart = () => { drawer.classList.remove("open"); overlay.classList.remove("open"); };
+cartBtn.onclick = openCart;
+document.querySelectorAll("[data-cart-open]").forEach(b => b.onclick = openCart);
+overlay.onclick = closeCart;
+document.getElementById("drClose").onclick = closeCart;
+addEventListener("keydown", e => { if (e.key === "Escape") closeCart(); });
+
+/* send order -> WhatsApp */
+document.getElementById("sendOrder").addEventListener("click", () => {
+  const hint = document.getElementById("hint");
+  const v = id => document.getElementById(id).value.trim();
+  const phone = v("cPhone").replace(/\s/g, "");
+  const bad = m => { hint.textContent = m; hint.style.color = "#dc2626"; };
+  if (!cart.length) return bad("السلة فارغة.");
+  if (!v("cName") || !v("cCity") || !/^(05|9665|\+9665)\d{8}$/.test(phone)) return bad("فضلاً أدخل الاسم والحي ورقم جوال سعودي صحيح.");
+  if (!document.getElementById("cAgree").checked) return bad("فضلاً وافق على الشروط والسياسات.");
+  const items = cart.map(id => PRODUCTS.find(p => p.id === id));
+  const total = items.reduce((s, p) => s + p.price, 0);
+  const msg = `السلام عليكم، أرغب في حجز الخدمات التالية:\n\n${items.map((p, i) => `${i + 1}. ${p.name} — ${priceTxt(p)}`).join("\n")}\n\nالإجمالي التقديري: ${fmt(total)} ر.س${items.some(p => !p.price) ? " + خدمات بعد المعاينة" : ""}\n\n• الاسم: ${v("cName")}\n• الجوال: ${phone}\n• الحي / الموقع: ${v("cCity")}\n• التاريخ المفضّل: ${v("cDate") || "—"}\n• ملاحظات: ${v("cNotes") || "—"}`;
+  window.open(waLink(msg), "_blank");
+  hint.textContent = "تم تجهيز حجزك ✓ أكمل الإرسال من واتساب.";
+  hint.style.color = "#16a34a";
+  cart = []; save(); render(); document.getElementById("checkout").reset();
+});
+
+/* dialogs */
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]"); if (!o) return;
+  e.preventDefault(); document.getElementById(o.dataset.open).showModal();
+});
+document.querySelectorAll("dialog").forEach(d => {
+  d.querySelector("[data-close]").onclick = () => d.close();
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+});
+
+/* nav */
+const nav = document.getElementById("nav"), toTop = document.getElementById("toTop"), links = document.getElementById("navLinks");
+document.getElementById("menuBtn").onclick = () => links.classList.toggle("open");
+links.addEventListener("click", e => { if (e.target.tagName === "A") links.classList.remove("open"); });
+addEventListener("scroll", () => {
+  nav.classList.toggle("scrolled", scrollY > 10);
+  toTop.classList.toggle("show", scrollY > 600);
+}, { passive: true });
+toTop.onclick = () => scrollTo({ top: 0 });
+
+/* reveal + counters */
+function countUp(el) {
+  const target = +el.dataset.count, suffix = el.dataset.suffix || "", t0 = performance.now();
+  const step = t => { const p = Math.min((t - t0) / 1300, 1); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  en.target.classList.add("in");
+  en.target.querySelectorAll("[data-count]").forEach(countUp);
+  io.unobserve(en.target);
+}), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
+
+render();
+</script>
+</body>
+</html>
