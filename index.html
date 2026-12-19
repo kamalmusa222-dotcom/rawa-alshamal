@@ -3,516 +3,692 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>متجر روع الشمال | خدمات الصيانة والنظافة</title>
-<meta name="description" content="متجر مؤسسة روع الشمال للصيانة والنظافة: تنظيف المنازل والفلل، غسيل الكنب والسجاد، تنظيف الخزانات، صيانة المكيفات والسباكة والكهرباء. احجز خدمتك أونلاين.">
-<meta name="theme-color" content="#0a1a3a">
+<title>مؤسسة روع الشمال | للبرمجة الحاسوبية والحلول الرقمية</title>
+<meta name="description" content="مؤسسة روع الشمال للبرمجة الحاسوبية: تصميم المواقع والمتاجر الإلكترونية وتطبيقات الجوال والأنظمة السحابية والبرمجيات الخاصة في المملكة العربية السعودية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2338bdf8'/><stop offset='1' stop-color='%2316a34a'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='url(%23g)'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Tahoma' font-weight='bold'>ر</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0a1a3a; --ink-2:#13294f; --ink-3:#1e3a6e;
-  --teal:#0284c7; --teal-2:#38bdf8; --teal-soft:#e0f2fe;
-  --coral:#16a34a; --coral-2:#4ade80; --coral-soft:#dcfce7;
-  --bg:#f5f9fc; --card:#ffffff; --line:#e2eaf2; --muted:#64748b; --text:#1e293b;
-  --grad:linear-gradient(135deg,var(--teal-2),var(--coral));
-  --r:22px; --shadow:0 10px 30px -12px rgba(10,26,58,.18); --shadow-lg:0 30px 60px -20px rgba(10,26,58,.35);
+  --navy-950:#041526; --navy-900:#071e36; --navy-800:#0c2a4a; --navy-700:#143a63;
+  --gold:#38bdf8; --gold-2:#7dd3fc; --gold-3:#0284c7;
+  --teal:#34d399;
+  --ink:#0f172a; --muted:#64748b; --line:#e7e9f0; --bg:#f7f8fc; --white:#fff;
+  --radius:22px;
+  --shadow:0 20px 50px -20px rgba(4,21,38,.25);
+  --grad-gold:linear-gradient(135deg,var(--gold-2),var(--gold) 50%,var(--gold-3));
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;overflow-x:hidden}
+h1,h2,h3,h4{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.35}
 a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 img,svg{display:block}
 .container{width:min(1200px,92%);margin-inline:auto}
-.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
-section{padding:96px 0}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:14px;font-weight:800;font-size:1rem;transition:.25s}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.7rem;border-radius:999px;font-weight:600;font-size:1rem;cursor:pointer;border:0;transition:transform .25s,box-shadow .25s,background .25s;font-family:inherit}
 .btn svg{width:20px;height:20px}
-.btn-main{background:var(--grad);color:#fff;box-shadow:0 12px 28px -10px rgba(22,163,74,.6)}
-.btn-main:hover{transform:translateY(-2px);box-shadow:0 18px 34px -10px rgba(22,163,74,.7)}
-.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px)}
-.btn-ghost:hover{background:rgba(255,255,255,.16)}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-dark:hover{background:var(--ink-3)}
+.btn-gold{background:var(--grad-gold);color:var(--navy-950);box-shadow:0 12px 30px -10px rgba(56,189,248,.7)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 40px -12px rgba(56,189,248,.9)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-dark{background:var(--navy-900);color:#fff}
+.btn-dark:hover{background:var(--navy-700);transform:translateY(-2px)}
 
-/* announcement */
-.announce{background:var(--ink);color:#e0f2fe;font-size:.88rem;text-align:center;padding:8px 12px;font-weight:500}
-.announce b{color:var(--coral-2)}
+/* top bar */
+.topbar{background:var(--navy-950);color:#aab4cf;font-size:.82rem;padding:.45rem 0}
+.topbar .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.topbar b{color:var(--gold-2);font-weight:600}
+.topbar span{display:inline-flex;align-items:center;gap:.4rem}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:50;background:rgba(245,249,252,.85);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
-.nav.scrolled{border-color:var(--line);box-shadow:0 6px 20px -14px rgba(0,0,0,.25)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:48px;height:48px;border-radius:15px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.6rem;box-shadow:0 10px 20px -8px rgba(2,132,199,.7);position:relative}
-.brand-mark::after{content:"";position:absolute;inset:3px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35)}
-.brand-text strong{display:block;font-size:1.02rem;font-weight:800;color:var(--ink);line-height:1.3}
-.brand-text small{color:var(--muted);font-size:.8rem}
-.nav-links{display:flex;gap:4px;list-style:none}
-.nav-links a{padding:9px 14px;border-radius:10px;font-weight:600;color:var(--ink-2);font-size:.96rem;transition:.2s}
-.nav-links a:hover{background:var(--teal-soft);color:var(--teal)}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.cart-btn{position:relative;width:48px;height:48px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;transition:.2s}
-.cart-btn:hover{transform:translateY(-2px)}
-.cart-btn svg{width:22px;height:22px}
-.cart-count{position:absolute;top:-6px;left:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--coral);color:#fff;font-size:.78rem;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg);transform:scale(0);transition:.3s cubic-bezier(.3,1.6,.5,1)}
-.cart-count.show{transform:scale(1)}
-.cart-btn.bump{animation:bump .5s}
-@keyframes bump{30%{transform:scale(1.15) rotate(-6deg)}60%{transform:scale(.95)}}
-.menu-btn{display:none;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);place-items:center}
-.menu-btn svg{width:22px;height:22px}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(4,21,38,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06);transition:background .3s}
+header.nav.scrolled{background:rgba(4,21,38,.95)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:.8rem;color:#fff}
+.brand-mark{width:46px;height:46px;border-radius:14px;background:var(--grad-gold);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(56,189,248,.8)}
+.brand-mark span{font-family:"Readex Pro";font-weight:700;font-size:1.5rem;color:var(--navy-950);margin-top:-4px}
+.brand-text strong{display:block;font-family:"Readex Pro";font-size:1.05rem;line-height:1.2}
+.brand-text small{color:var(--gold-2);font-size:.75rem}
+.nav-links{display:flex;gap:.3rem;list-style:none}
+.nav-links a{color:#cfd6e8;padding:.5rem .9rem;border-radius:999px;font-size:.95rem;transition:.2s}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,.08)}
+.nav-cta{display:flex;align-items:center;gap:.6rem}
+.menu-btn{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:.4rem}
+.menu-btn svg{width:28px;height:28px}
 
 /* hero */
-.hero{position:relative;background:radial-gradient(1200px 500px at 85% -10%,rgba(56,189,248,.35),transparent 60%),radial-gradient(900px 500px at 0% 110%,rgba(22,163,74,.28),transparent 60%),var(--ink);color:#fff;padding:90px 0 120px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
-.hero-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);font-size:.88rem;font-weight:600;color:#e0f2fe}
-.pill i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25);animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
-.hero h1{font-size:clamp(2.2rem,4.6vw,3.7rem);font-weight:900;line-height:1.25;margin:22px 0 18px}
-.hero h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:1.15rem;color:#cbd5e1;max-width:560px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 34px}
-.trust{display:flex;flex-wrap:wrap;gap:22px;color:#cbd5e1;font-size:.92rem}
-.trust span{display:flex;align-items:center;gap:8px}
-.trust svg{width:20px;height:20px;color:var(--teal-2)}
+.hero{position:relative;background:var(--navy-900);color:#fff;overflow:hidden;padding:6rem 0 8rem}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 400px at 85% 10%,rgba(56,189,248,.22),transparent 60%),
+  radial-gradient(500px 400px at 10% 90%,rgba(62,198,192,.16),transparent 60%),
+  radial-gradient(800px 500px at 50% 50%,rgba(20,58,99,.9),transparent 70%)}
+.hero .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+.hero .container{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem;border-radius:999px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:var(--gold-2);font-size:.85rem;margin-bottom:1.4rem}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.2);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(74,222,128,0)}}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:700;margin-bottom:1.3rem}
+.hero h1 .hl{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:#b9c3dc;font-size:1.12rem;max-width:560px;margin-bottom:2rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.trust{display:flex;gap:1.6rem;flex-wrap:wrap;color:#c8d0e4;font-size:.9rem}
+.trust span{display:flex;align-items:center;gap:.45rem}
+.trust svg{width:20px;height:20px;color:var(--gold)}
 
-/* hero showcase */
-.showcase{position:relative;height:460px}
-.sc-card{position:absolute;background:rgba(255,255,255,.96);color:var(--text);border-radius:22px;box-shadow:var(--shadow-lg)}
-.sc-main{inset:20px 30px 60px 0;padding:22px;animation:float 6s ease-in-out infinite}
-.sc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.sc-top b{font-weight:800;color:var(--ink)}
-.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#e2e8f0}.dots i:first-child{background:#f87171}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#34d399}
-.sc-items{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.sc-item{border:1px solid var(--line);border-radius:16px;padding:12px}
-.sc-thumb{height:74px;border-radius:12px;margin-bottom:10px;display:grid;place-items:center;color:#fff}
-.sc-thumb svg{width:30px;height:30px}
-.sc-item b{display:block;font-size:.9rem;color:var(--ink)}
-.sc-item small{color:var(--coral);font-weight:800}
-.sc-total{margin-top:14px;display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-weight:700}
-.sc-total span:last-child{color:var(--coral-2);font-weight:900}
-.sc-badge{bottom:10px;left:-10px;padding:14px 18px;display:flex;align-items:center;gap:12px;animation:float 6s ease-in-out infinite reverse}
-.sc-badge .ic{width:44px;height:44px;border-radius:12px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center}
-.sc-badge .ic svg{width:24px;height:24px}
-.sc-badge b{display:block;color:var(--ink);font-size:.95rem}
-.sc-badge small{color:var(--muted);font-size:.8rem}
-.sc-pay{top:0;left:-20px;padding:10px 14px;display:flex;gap:8px;animation:float 7s ease-in-out infinite}
-.chip{padding:5px 10px;border-radius:8px;background:#f1f5f9;font-size:.78rem;font-weight:800;color:var(--ink-2)}
+/* code window */
+.visual{position:relative;height:440px}
+.code-win{position:absolute;inset:20px 0 auto 30px;background:rgba(12,42,74,.85);border:1px solid rgba(255,255,255,.1);border-radius:20px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);backdrop-filter:blur(10px);overflow:hidden;direction:ltr;animation:float 7s ease-in-out infinite}
+.code-head{display:flex;gap:7px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.code-head i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.code-head i:nth-child(2){background:#febc2e}.code-head i:nth-child(3){background:#28c840}
+.code-head em{margin-left:auto;color:#7d89a8;font-size:.78rem;font-style:normal;font-family:monospace}
+pre{padding:20px 22px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.85rem;line-height:1.9;color:#c8d3f0;min-height:290px;white-space:pre-wrap}
+.k{color:#ff8fa3}.s{color:#9be29b}.f{color:var(--gold-2)}.c{color:#6b7898}.n{color:#7fd8ff}
+.caret{display:inline-block;width:8px;height:1.1em;background:var(--gold);vertical-align:middle;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 @keyframes float{50%{transform:translateY(-12px)}}
+.float-card{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:.85rem 1.1rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.75rem;font-size:.88rem;animation:float 6s ease-in-out infinite}
+.float-card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.float-card .ic svg{width:22px;height:22px}
+.float-card strong{display:block;font-size:.95rem}
+.float-card small{color:var(--muted)}
+.fc1{bottom:10px;right:-10px;animation-delay:-2s}.fc1 .ic{background:#e7f8ef;color:#16a34a}
+.fc2{top:-10px;left:-20px;animation-delay:-4s}.fc2 .ic{background:#e0f2fe;color:var(--gold-3)}
+
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:90px;color:var(--bg)}
 
 /* stats */
-.stats{margin-top:-60px;position:relative;z-index:2}
-.stats-in{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);padding:26px 10px}
-.stat{text-align:center;padding:6px 10px;border-inline-start:1px solid var(--line)}
+.stats{margin-top:-70px;position:relative;z-index:3}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.stat{padding:2rem 1.5rem;text-align:center;border-inline-start:1px solid var(--line)}
 .stat:first-child{border:0}
-.stat b{display:block;font-size:2rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat b{display:block;font-family:"Readex Pro";font-size:2.4rem;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
 .stat span{color:var(--muted);font-size:.92rem}
 
-/* section heads */
-.sec-head{text-align:center;max-width:720px;margin:0 auto 46px}
-.eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--coral-soft);color:#15803d;font-weight:800;font-size:.85rem;margin-bottom:14px}
-.sec-head h2{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:900;color:var(--ink);line-height:1.35}
-.sec-head p{color:var(--muted);margin-top:12px;font-size:1.05rem}
+/* sections */
+section{padding:6.5rem 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 3.5rem}
+.eyebrow{display:inline-block;color:var(--gold-3);font-weight:600;font-size:.9rem;letter-spacing:.5px;margin-bottom:.6rem;position:relative;padding-inline:1.6rem}
+.eyebrow::before,.eyebrow::after{content:"";position:absolute;top:50%;width:1.1rem;height:2px;background:var(--gold)}
+.eyebrow::before{right:0}.eyebrow::after{left:0}
+.sec-head h2{font-size:clamp(1.7rem,3.2vw,2.5rem);margin-bottom:.8rem}
+.sec-head p{color:var(--muted);font-size:1.05rem}
 
-/* filters */
-.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:36px}
-.filters button{padding:10px 20px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;color:var(--ink-2);transition:.2s}
-.filters button:hover{border-color:var(--teal-2)}
-.filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-
-/* products */
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.product{background:var(--card);border-radius:var(--r);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:.35s}
-.product:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
-.product.hide{display:none}
-.p-media{position:relative;height:170px;display:grid;place-items:center;color:#fff;overflow:hidden}
-.p-media::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12);top:-120px;left:-60px}
-.p-media::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.1);bottom:-80px;right:-30px}
-.p-media svg{width:62px;height:62px;position:relative;z-index:1;filter:drop-shadow(0 8px 16px rgba(0,0,0,.2));transition:.4s}
-.product:hover .p-media svg{transform:scale(1.1) rotate(-4deg)}
-.g1{background:linear-gradient(135deg,#0284c7,#2563eb)}
-.g2{background:linear-gradient(135deg,#16a34a,#0d9488)}
-.g3{background:linear-gradient(135deg,#06b6d4,#3b82f6)}
-.g4{background:linear-gradient(135deg,#0a1a3a,#1e3a6e)}
-.g5{background:linear-gradient(135deg,#f59e0b,#ea580c)}
-.g6{background:linear-gradient(135deg,#8b5cf6,#6366f1)}
-.p-tag{position:absolute;top:14px;right:14px;z-index:2;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.78rem;font-weight:800}
-.p-tag.hot{background:#fff;color:#15803d}
-.p-body{padding:22px;display:flex;flex-direction:column;flex:1}
-.p-cat{font-size:.82rem;color:var(--teal);font-weight:800}
-.p-body h3{font-size:1.2rem;font-weight:800;color:var(--ink);margin:4px 0 8px}
-.p-body p{color:var(--muted);font-size:.95rem}
-.p-feat{list-style:none;margin:14px 0 18px;display:grid;gap:7px}
-.p-feat li{display:flex;gap:8px;font-size:.92rem;align-items:flex-start}
-.p-feat li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:6px;background:var(--teal-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
-.p-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px dashed var(--line)}
-.p-price small{display:block;color:var(--muted);font-size:.78rem}
-.p-price b{font-size:1.55rem;font-weight:900;color:var(--ink)}
-.p-price b.q{font-size:1.05rem}
-.p-price .cur{font-size:.85rem;color:var(--muted);font-weight:700;margin-inline-start:4px}
-.add{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;font-size:.92rem;transition:.25s;white-space:nowrap}
-.add svg{width:18px;height:18px}
-.add:hover{background:var(--teal)}
-.add.added{background:var(--teal-soft);color:var(--teal)}
-.note{text-align:center;color:var(--muted);font-size:.92rem;margin-top:28px}
-
-/* steps */
-.steps-sec{background:#fff}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
-.step{position:relative;padding:28px 22px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);text-align:center}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;right:50%;transform:translateX(50%);width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font-weight:900;display:grid;place-items:center;box-shadow:0 6px 14px -4px rgba(22,163,74,.6)}
-.step .ic{width:60px;height:60px;border-radius:18px;margin:8px auto 14px;display:grid;place-items:center;background:#fff;color:var(--teal);box-shadow:var(--shadow)}
-.step .ic svg{width:28px;height:28px}
-.step h3{font-size:1.08rem;font-weight:800;color:var(--ink);margin-bottom:6px}
-.step p{color:var(--muted);font-size:.93rem}
+/* services */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.svc{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:2rem;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s,border-color .35s;overflow:hidden}
+.svc::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad-gold);transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.svc:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:transparent}
+.svc:hover::before{transform:scaleX(1)}
+.svc.featured{background:linear-gradient(160deg,var(--navy-800),var(--navy-950));color:#fff;border-color:transparent}
+.svc.featured p,.svc.featured li{color:#b9c3dc}
+.badge{position:absolute;top:1.3rem;left:1.3rem;background:var(--grad-gold);color:var(--navy-950);font-size:.75rem;font-weight:700;padding:.25rem .8rem;border-radius:999px}
+.svc-ic{width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,#e0f2fe,#f7e3b5);color:var(--gold-3);display:grid;place-items:center;margin-bottom:1.3rem}
+.svc.featured .svc-ic{background:rgba(56,189,248,.15);color:var(--gold-2)}
+.svc-ic svg{width:30px;height:30px}
+.svc h3{font-size:1.25rem;margin-bottom:.5rem}
+.svc p{color:var(--muted);font-size:.95rem;margin-bottom:1rem}
+.svc ul{list-style:none;margin-bottom:1.5rem;flex:1}
+.svc li{display:flex;gap:.5rem;align-items:flex-start;font-size:.92rem;color:#334155;padding:.25rem 0}
+.svc li::before{content:"";flex:none;width:18px;height:18px;margin-top:.35rem;border-radius:50%;background:#e7f8ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
+.price{display:flex;align-items:baseline;gap:.4rem;padding-top:1.2rem;border-top:1px dashed var(--line);margin-bottom:1.2rem}
+.svc.featured .price{border-color:rgba(255,255,255,.15)}
+.price small{color:var(--muted);font-size:.82rem}
+.price b{font-family:"Readex Pro";font-size:1.7rem;color:var(--navy-900)}
+.svc.featured .price b{color:var(--gold-2)}
+.price .cur{font-size:.9rem;font-weight:600;color:var(--gold-3)}
+.svc .btn{justify-content:center;width:100%}
+.note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:2rem}
 
 /* why */
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.why-card{padding:28px;border-radius:var(--r);background:#fff;border:1px solid var(--line);transition:.3s}
-.why-card:hover{border-color:var(--teal-2);transform:translateY(-4px)}
-.why-card .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:var(--coral-soft);color:var(--coral);margin-bottom:16px}
-.why-card .ic svg{width:26px;height:26px}
-.why-card h3{font-size:1.1rem;font-weight:800;color:var(--ink);margin-bottom:6px}
-.why-card p{color:var(--muted);font-size:.95rem}
+.why{background:#fff}
+.why .container{display:grid;grid-template-columns:.95fr 1.05fr;gap:4rem;align-items:center}
+.why-visual{position:relative;border-radius:28px;background:linear-gradient(150deg,var(--navy-800),var(--navy-950));padding:2.5rem;color:#fff;overflow:hidden;min-height:460px}
+.why-visual::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.35),transparent 70%);top:-80px;left:-80px}
+.why-visual h3{font-size:1.6rem;margin-bottom:1rem;position:relative;z-index:1}
+.why-visual p{color:#b9c3dc;position:relative;z-index:1;margin-bottom:2rem}
+.mini-list{display:grid;gap:.9rem;position:relative;z-index:1}
+.mini{display:flex;align-items:center;gap:.9rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1rem 1.2rem}
+.mini b{font-family:"Readex Pro";color:var(--gold-2);font-size:1.4rem;min-width:70px}
+.mini span{color:#d6dcec;font-size:.93rem}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.why-item{padding:1.6rem;border-radius:20px;background:var(--bg);border:1px solid var(--line);transition:.3s}
+.why-item:hover{background:#fff;box-shadow:var(--shadow);transform:translateY(-4px)}
+.why-item .ic{width:50px;height:50px;border-radius:14px;background:var(--navy-900);color:var(--gold-2);display:grid;place-items:center;margin-bottom:1rem}
+.why-item .ic svg{width:24px;height:24px}
+.why-item h4{font-size:1.08rem;margin-bottom:.35rem}
+.why-item p{color:var(--muted);font-size:.92rem}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;position:relative}
+.steps::before{content:"";position:absolute;top:38px;right:10%;left:10%;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 18px)}
+.step{text-align:center;position:relative}
+.step .num{width:76px;height:76px;border-radius:50%;margin:0 auto 1.2rem;background:#fff;border:2px solid var(--gold);display:grid;place-items:center;font-family:"Readex Pro";font-size:1.5rem;font-weight:700;color:var(--navy-900);box-shadow:0 0 0 8px var(--bg);position:relative;z-index:1;transition:.3s}
+.step:hover .num{background:var(--grad-gold);border-color:transparent}
+.step h4{font-size:1.05rem;margin-bottom:.4rem}
+.step p{color:var(--muted);font-size:.9rem}
+.assure{margin-top:3rem;display:flex;align-items:center;gap:1rem;background:linear-gradient(90deg,#f0f9ff,#fff);border:1px solid #f1dfb5;border-radius:18px;padding:1.2rem 1.6rem}
+.assure svg{width:34px;height:34px;color:var(--gold-3);flex:none}
+
+/* tech marquee */
+.tech{padding:3rem 0;background:var(--navy-950);overflow:hidden}
+.marquee{display:flex;gap:3.5rem;width:max-content;animation:marq 35s linear infinite;direction:ltr}
+.marquee span{color:#8b96b5;font-family:"Readex Pro";font-size:1.25rem;white-space:nowrap;display:flex;align-items:center;gap:3.5rem}
+.marquee span::after{content:"✦";color:var(--gold);font-size:.9rem}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* order form */
+.order .container{display:grid;grid-template-columns:.85fr 1.15fr;gap:3rem;align-items:start}
+.order-info h2{font-size:clamp(1.7rem,3vw,2.3rem);margin:.4rem 0 1rem}
+.order-info p{color:var(--muted);margin-bottom:1.8rem}
+.contact-line{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:.9rem;transition:.25s}
+.contact-line:hover{border-color:var(--gold);transform:translateX(-4px)}
+.contact-line .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none}
+.contact-line .ic svg{width:22px;height:22px}
+.contact-line small{display:block;color:var(--muted);font-size:.8rem}
+.contact-line strong{direction:ltr;unicode-bidi:plaintext;display:block}
+.ic-wa{background:#e7f8ef;color:#16a34a}.ic-mail{background:#e9efff;color:#3b5bdb}.ic-time{background:#e0f2fe;color:var(--gold-3)}
+form.card{background:#fff;border-radius:26px;padding:2.4rem;box-shadow:var(--shadow);border:1px solid var(--line)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field.full{grid-column:1/-1}
+.field label{font-weight:600;font-size:.9rem}
+.field input,.field select,.field textarea{font-family:inherit;font-size:.97rem;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);transition:.2s;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(56,189,248,.15)}
+.field textarea{resize:vertical;min-height:120px}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-size:.88rem;color:#475569;grid-column:1/-1}
+.check input{margin-top:.4rem;accent-color:var(--gold-3);width:17px;height:17px}
+.check a{color:var(--gold-3);font-weight:600;cursor:pointer}
+form .btn{width:100%;justify-content:center;margin-top:.6rem;padding:1.05rem}
+.form-hint{text-align:center;color:var(--muted);font-size:.83rem;margin-top:.8rem}
 
 /* faq */
-.faq-list{max-width:820px;margin:auto;display:grid;gap:12px}
-details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 22px;transition:.2s}
-details[open]{border-color:var(--teal-2);box-shadow:var(--shadow)}
-summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:800;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:14px}
+.faq{background:#fff}
+.faq-list{max-width:820px;margin:auto;display:grid;gap:.9rem}
+details{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:0 1.5rem;transition:.3s}
+details[open]{background:#fff;box-shadow:var(--shadow);border-color:transparent}
+summary{list-style:none;cursor:pointer;padding:1.25rem 0;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:1rem}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:10px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-size:1.3rem;transition:.3s}
-details[open] summary::after{transform:rotate(45deg);background:var(--coral-soft);color:var(--coral)}
-details p{padding:0 0 18px;color:var(--muted)}
+summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--navy-900);color:var(--gold-2);display:grid;place-items:center;font-size:1.3rem;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding-bottom:1.3rem}
 
-/* legal */
-.legal{background:#fff}
-.legal-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.panel{padding:30px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line)}
-.panel h3{display:flex;align-items:center;gap:10px;font-size:1.2rem;font-weight:800;color:var(--ink);margin-bottom:6px}
-.panel h3 svg{width:26px;height:26px;color:var(--teal)}
-.panel > p{color:var(--muted);margin-bottom:16px}
-.c-steps{list-style:none;counter-reset:c;display:grid;gap:12px}
-.c-steps li{counter-increment:c;display:flex;gap:12px;align-items:flex-start}
-.c-steps li::before{content:counter(c);flex:none;width:28px;height:28px;border-radius:9px;background:var(--ink);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.85rem;margin-top:2px}
-.c-steps a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.data-table{width:100%;border-collapse:collapse;font-size:.95rem}
-.data-table th,.data-table td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
-.data-table th{color:var(--muted);font-weight:600;width:40%}
-.data-table td{color:var(--ink);font-weight:700}
-.verified{margin-inline-start:8px;font-size:.78rem;color:#16a34a;background:#dcfce7;padding:2px 8px;border-radius:999px}
+/* complaints + official */
+.legal .container{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:2.3rem}
+.panel h3{font-size:1.4rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.7rem}
+.panel h3 svg{width:28px;height:28px;color:var(--gold-3)}
+.panel > p{color:var(--muted);margin-bottom:1.5rem;font-size:.95rem}
+.c-steps{list-style:none;counter-reset:c;display:grid;gap:1rem}
+.c-steps li{counter-increment:c;display:flex;gap:1rem;align-items:flex-start;font-size:.94rem;color:#334155}
+.c-steps li::before{content:counter(c);flex:none;width:32px;height:32px;border-radius:10px;background:var(--navy-900);color:var(--gold-2);display:grid;place-items:center;font-family:"Readex Pro";font-weight:600}
+.c-steps a{color:var(--gold-3);font-weight:600}
+.data-table{width:100%;border-collapse:collapse;font-size:.94rem}
+.data-table tr{border-bottom:1px solid var(--line)}
+.data-table tr:last-child{border:0}
+.data-table th{text-align:right;color:var(--muted);font-weight:500;padding:.8rem 0;width:42%;vertical-align:top}
+.data-table td{padding:.8rem 0;font-weight:600}
+.data-table td .ltr{direction:ltr;unicode-bidi:plaintext;display:inline-block}
+.verified{display:inline-flex;align-items:center;gap:.3rem;background:#e7f8ef;color:#15803d;padding:.1rem .6rem;border-radius:999px;font-size:.78rem;margin-inline-start:.4rem}
 
-/* cta */
-.cta{padding:0 0 96px;background:#fff}
-.cta-in{border-radius:28px;background:radial-gradient(600px 300px at 100% 0,rgba(56,189,248,.4),transparent 60%),radial-gradient(500px 300px at 0 100%,rgba(22,163,74,.35),transparent 60%),var(--ink);color:#fff;padding:52px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.cta-in h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900}
-.cta-in p{color:#cbd5e1}
+/* cta band */
+.cta-band{padding:0 0 6.5rem}
+.cta-inner{background:linear-gradient(120deg,var(--navy-800),var(--navy-950));border-radius:32px;padding:3.5rem;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:2rem;position:relative;overflow:hidden}
+.cta-inner::before{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.3),transparent 70%);left:-100px;top:-150px}
+.cta-inner h2{font-size:clamp(1.5rem,2.8vw,2.2rem);position:relative}
+.cta-inner p{color:#b9c3dc;position:relative}
+.cta-inner .btn{position:relative;flex:none}
 
 /* footer */
-footer{background:var(--ink);color:#cbd5e1;padding:70px 0 24px}
-.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px}
-footer .brand-text strong{color:#fff}
-footer .brand-text small{color:#94a3b8}
-footer p{margin-top:16px;font-size:.94rem}
-footer h4{color:#fff;font-size:1.02rem;margin-bottom:14px}
-footer ul{list-style:none;display:grid;gap:9px;font-size:.94rem}
-footer ul a:hover,footer ul button:hover{color:var(--coral-2)}
-.pay-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.pay-row span{padding:6px 12px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:.8rem;font-weight:800;color:#e2e8f0}
-.foot-bottom{margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.88rem;color:#94a3b8}
+footer{background:var(--navy-950);color:#97a2c0;padding:4.5rem 0 0;font-size:.93rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem}
+footer h4{color:#fff;font-size:1.05rem;margin-bottom:1.1rem}
+footer ul{list-style:none;display:grid;gap:.55rem}
+footer ul a,footer ul button{color:#97a2c0;transition:.2s;background:none;border:0;font:inherit;cursor:pointer;text-align:right}
+footer ul a:hover,footer ul button:hover{color:var(--gold-2)}
+footer .brand{margin-bottom:1rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding:1.4rem 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.85rem}
 
 /* floating */
-.wa-float{position:fixed;bottom:22px;left:22px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(37,211,102,.7);transition:.25s}
+.wa-float{position:fixed;bottom:24px;left:24px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);transition:transform .25s}
 .wa-float:hover{transform:scale(1.08)}
-.wa-float svg{width:30px;height:30px}
-.to-top{position:fixed;bottom:22px;right:22px;z-index:40;width:48px;height:48px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s}
+.wa-float svg{width:32px;height:32px}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ring 2s infinite}
+@keyframes ring{to{transform:scale(1.6);opacity:0}}
+.to-top{position:fixed;bottom:24px;right:24px;z-index:60;width:48px;height:48px;border-radius:14px;background:var(--navy-900);color:var(--gold-2);border:1px solid rgba(255,255,255,.1);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:.3s}
 .to-top.show{opacity:1;pointer-events:auto}
-.to-top svg{width:20px;height:20px}
+.to-top svg{width:22px;height:22px}
 
-/* cart drawer */
-.overlay{position:fixed;inset:0;background:rgba(10,26,58,.55);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:.3s}
-.overlay.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;bottom:0;left:0;width:min(440px,100%);background:#fff;z-index:90;display:flex;flex-direction:column;transform:translateX(-105%);transition:.4s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow-lg)}
-.drawer.open{transform:none}
-.dr-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
-.dr-head h3{font-weight:900;color:var(--ink);font-size:1.2rem}
-.x{width:38px;height:38px;border-radius:11px;background:var(--bg);font-size:1.4rem;line-height:1;display:grid;place-items:center}
-.dr-body{flex:1;overflow:auto;padding:18px 22px}
-.empty{text-align:center;padding:40px 10px;color:var(--muted)}
-.empty .ic{width:84px;height:84px;margin:0 auto 14px;border-radius:24px;background:var(--bg);display:grid;place-items:center;color:var(--teal)}
-.empty .ic svg{width:40px;height:40px}
-.c-item{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
-.c-thumb{width:52px;height:52px;border-radius:14px;flex:none;display:grid;place-items:center;color:#fff}
-.c-thumb svg{width:24px;height:24px}
-.c-info{flex:1;min-width:0}
-.c-info b{display:block;color:var(--ink);font-size:.95rem;line-height:1.4}
-.c-info small{color:var(--coral);font-weight:800}
-.c-del{width:34px;height:34px;border-radius:10px;color:#ef4444;display:grid;place-items:center}
-.c-del:hover{background:#fee2e2}
-.c-del svg{width:18px;height:18px}
-.checkout{margin-top:18px;display:grid;gap:12px}
-.checkout h4{font-weight:800;color:var(--ink)}
-.field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:5px;color:var(--ink-2)}
-.field input,.field textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);font:inherit;background:var(--bg);transition:.2s}
-.field input:focus,.field textarea:focus{outline:0;border-color:var(--teal-2);background:#fff;box-shadow:0 0 0 4px rgba(56,189,248,.15)}
-.field textarea{min-height:80px;resize:vertical}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:.88rem}
-.check input{margin-top:6px;accent-color:var(--teal);width:16px;height:16px}
-.check a{color:var(--teal);font-weight:700;cursor:pointer;text-decoration:underline}
-.dr-foot{padding:18px 22px;border-top:1px solid var(--line);background:var(--bg)}
-.sum{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}
-.sum b{font-size:1.3rem;font-weight:900;color:var(--ink)}
-.sum-note{font-size:.8rem;color:var(--muted);margin-bottom:12px}
-.dr-foot .btn{width:100%}
-.hint{font-size:.85rem;text-align:center;margin-top:8px;min-height:1.2em}
-
-.g7{background:linear-gradient(135deg,#ef4444,#f97316)}
-.g8{background:linear-gradient(135deg,#14b8a6,#22c55e)}
-.products{grid-template-columns:repeat(4,1fr)}
-@media(max-width:1200px){.products{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:1020px){.products{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.products{grid-template-columns:1fr}}
-.p-media{height:150px}
-
-/* toast */
-.toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;z-index:100;opacity:0;pointer-events:none;transition:.35s;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-lg)}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.toast svg{width:20px;height:20px;color:var(--teal-2)}
-
-/* dialogs */
-dialog{border:0;border-radius:22px;width:min(680px,92vw);max-height:85vh;padding:0;box-shadow:var(--shadow-lg);margin:auto}
-dialog::backdrop{background:rgba(10,26,58,.6);backdrop-filter:blur(3px)}
-.modal-head{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
-.modal-head h3{font-weight:900;color:var(--ink)}
-.modal-body{padding:20px 24px 28px;color:#334155}
-.modal-body h4{color:var(--ink);margin:16px 0 4px}
-.modal-body ul{padding-inline-start:20px}
-.upd{font-size:.85rem;color:var(--muted)}
+/* modal */
+dialog{border:0;border-radius:24px;max-width:760px;width:92%;max-height:85vh;padding:0;box-shadow:0 40px 100px -20px rgba(0,0,0,.5);margin:auto}
+dialog::backdrop{background:rgba(4,21,38,.7);backdrop-filter:blur(4px)}
+.modal-head{position:sticky;top:0;background:var(--navy-900);color:#fff;padding:1.3rem 1.8rem;display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{font-size:1.2rem}
+.modal-head button{background:rgba(255,255,255,.1);border:0;color:#fff;width:38px;height:38px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+.modal-body{padding:1.8rem;color:#334155;font-size:.95rem}
+.modal-body h4{margin:1.2rem 0 .4rem;color:var(--navy-900)}
+.modal-body ul{padding-right:1.3rem}
+.modal-body .upd{color:var(--muted);font-size:.85rem}
 
 /* reveal */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 
 /* responsive */
-@media(max-width:1020px){
-  .hero-in{grid-template-columns:1fr}
-  .showcase{height:420px;max-width:520px;margin:auto;width:100%}
-  .products,.why-grid{grid-template-columns:repeat(2,1fr)}
-  .steps{grid-template-columns:repeat(2,1fr);row-gap:36px}
+@media (max-width:1024px){
+  .hero .container,.why .container,.order .container,.legal .container{grid-template-columns:1fr}
+  .visual{height:400px;max-width:520px;margin:auto;width:100%}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr 1fr}
+  .steps::before{display:none}
   .foot-grid{grid-template-columns:1fr 1fr}
 }
-@media(max-width:860px){
-  .nav-links{position:fixed;top:76px;right:0;left:0;flex-direction:column;background:#fff;padding:14px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:.35s;z-index:-1}
+@media (max-width:860px){
+  .nav-links{position:fixed;top:76px;right:0;left:0;flex-direction:column;background:var(--navy-950);padding:1rem 4%;gap:.2rem;transform:translateY(-120%);transition:transform .35s;z-index:-1}
   .nav-links.open{transform:none}
-  .menu-btn{display:grid}
-  .legal-grid{grid-template-columns:1fr}
-  .stats-in{grid-template-columns:repeat(2,1fr);row-gap:18px}
+  .nav-links a{display:block;padding:.8rem 1rem}
+  .menu-btn{display:block}
+  .nav-cta .btn{display:none}
+  .stats-grid{grid-template-columns:1fr 1fr}
   .stat:nth-child(3){border:0}
+  .stat{border-top:1px solid var(--line)}
+  .stat:nth-child(-n+2){border-top:0}
 }
-@media(max-width:600px){
-  section{padding:72px 0}
-  .brand-text small{display:none}
-  .brand-text strong{font-size:.9rem}
-  .products,.why-grid,.steps,.foot-grid{grid-template-columns:1fr}
-  .showcase{height:380px}
-  .sc-main{inset:30px 0 60px 0}
-  .sc-pay{left:0}
-  .sc-badge{left:0}
-  .cta-in{padding:34px 24px}
+@media (max-width:640px){
+  section{padding:4.5rem 0}
+  .hero{padding:4rem 0 7rem}
+  .services-grid,.why-grid,.form-grid,.foot-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .cta-inner{flex-direction:column;text-align:center;padding:2.5rem 1.6rem}
+  .visual{height:360px}
+  .fc2{left:0}.fc1{right:0}
+  .code-win{inset:20px 0 auto 0}
+  pre{font-size:.75rem;min-height:250px}
+  form.card,.panel{padding:1.6rem}
+  .topbar .container{justify-content:center;text-align:center}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<div class="announce">✨ معاينة <b>مجانية</b> للعقود والمشاريع الكبيرة — وتأكيد السعر قبل التنفيذ</div>
+<!-- ================== Top bar ================== -->
+<div class="topbar">
+  <div class="container">
+    <span>الرقم الوطني الموحد للمنشأة: <b>7042459607</b></span>
+    <span>منشأة سعودية مسجّلة تعمل وفق نظام التجارة الإلكترونية في المملكة العربية السعودية</span>
+  </div>
+</div>
 
 <!-- ================== Nav ================== -->
 <header class="nav" id="nav">
-  <div class="container nav-in">
-    <a href="#home" class="brand">
-      <div class="brand-mark">ر</div>
-      <div class="brand-text"><strong>مؤسسة روع الشمال</strong><small>للصيانة والنظافة – احجز أونلاين</small></div>
+  <div class="container">
+    <a href="#home" class="brand" aria-label="الرئيسية">
+      <div class="brand-mark"><span>ر</span></div>
+      <div class="brand-text">
+        <strong>مؤسسة روع الشمال</strong>
+        <small>للبرمجة الحاسوبية والحلول الرقمية</small>
+      </div>
     </a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#home">الرئيسية</a></li>
-      <li><a href="#store">الخدمات</a></li>
-      <li><a href="#how">طريقة الحجز</a></li>
+      <li><a href="#home" class="active">الرئيسية</a></li>
+      <li><a href="#services">خدماتنا</a></li>
+      <li><a href="#why">لماذا نحن</a></li>
+      <li><a href="#process">آلية التعاقد</a></li>
       <li><a href="#faq">الأسئلة الشائعة</a></li>
-      <li><a href="#contact">تواصل معنا</a></li>
+      <li><a href="#legal">الشكاوى والدعم</a></li>
+      <li><a href="#order">تواصل معنا</a></li>
     </ul>
-    <div class="nav-actions">
-      <button class="cart-btn" id="cartBtn" aria-label="سلة الحجز">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 01-8 0"/></svg>
-        <span class="cart-count" id="cartCount">0</span>
+    <div class="nav-cta">
+      <a href="#order" class="btn btn-gold">اطلب خدمتك</a>
+      <button class="menu-btn" id="menuBtn" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
       </button>
-      <button class="menu-btn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
     </div>
   </div>
 </header>
 
 <!-- ================== Hero ================== -->
 <section class="hero" id="home">
-  <div class="container hero-in">
-    <div>
-      <span class="pill"><i></i> نستقبل حجوزاتك الآن – حائل وما حولها</span>
-      <h1>بيت نظيف وأجهزة تعمل… <span class="hl">احجزها بضغطة زر</span></h1>
-      <p class="lead">تنظيف المنازل والفلل، غسيل الكنب والسجاد، تنظيف الخزانات، وصيانة المكيفات والسباكة والكهرباء — فريق مدرّب، مواد آمنة، ومواعيد تناسبك.</p>
-      <div class="hero-cta">
-        <a href="#store" class="btn btn-main">احجز خدمتك
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-        <a href="#" data-wa class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg> اطلب معاينة</a>
+  <div class="grid-bg"></div>
+  <div class="container">
+    <div class="reveal">
+      <div class="pill"><span class="dot"></span> نستقبل مشاريع جديدة الآن</div>
+      <h1>نحوّل فكرتك إلى <span class="hl">منتج رقمي</span> يصنع الفرق لأعمالك</h1>
+      <p class="lead">مواقع إلكترونية، متاجر، تطبيقات جوال، وأنظمة سحابية مبنية باحترافية عالية، بأعلى معايير الأمان والجودة، ومصمّمة خصيصاً للسوق السعودي.</p>
+      <div class="hero-actions">
+        <a href="#order" class="btn btn-gold">
+          ابدأ مشروعك الآن
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </a>
+        <a href="#services" class="btn btn-ghost">استعرض الخدمات</a>
       </div>
       <div class="trust">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 9-8 10-4.6-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg> منشأة مسجّلة رسمياً</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7C7 8 5 11 5 14a7 7 0 0014 0c0-3-2-6-7-11.3z"/></svg> مواد تنظيف آمنة</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1015.5-6.3L21 3v6h-6"/></svg> ضمان إعادة الخدمة</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg> سجل تجاري موثّق</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg> عرض سعر مكتوب قبل الدفع</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> رد خلال يوم عمل</span>
       </div>
     </div>
 
-    <div class="showcase" aria-hidden="true">
-      <div class="sc-card sc-pay"><span class="chip">مدى</span><span class="chip">Apple Pay</span><span class="chip">كاش</span></div>
-      <div class="sc-card sc-main">
-        <div class="sc-top"><b>حجزك</b><div class="dots"><i></i><i></i><i></i></div></div>
-        <div class="sc-items">
-          <div class="sc-item"><div class="sc-thumb g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></div><b>تنظيف شقة</b><small>350 ر.س</small></div>
-          <div class="sc-item"><div class="sc-thumb g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg></div><b>تنظيف مكيف</b><small>99 ر.س</small></div>
-          <div class="sc-item"><div class="sc-thumb g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11V8a3 3 0 013-3h10a3 3 0 013 3v3M2 11h20v6H2zM5 17v2M19 17v2"/></svg></div><b>غسيل كنب</b><small>150 ر.س</small></div>
-          <div class="sc-item"><div class="sc-thumb g5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7C7 8 5 11 5 14a7 7 0 0014 0c0-3-2-6-7-11.3z"/></svg></div><b>تنظيف خزان</b><small>250 ر.س</small></div>
-        </div>
-        <div class="sc-total"><span>الإجمالي التقديري</span><span>849 ر.س</span></div>
+    <div class="visual reveal" aria-hidden="true">
+      <div class="code-win">
+        <div class="code-head"><i></i><i></i><i></i><em>lamar-project.js</em></div>
+        <pre id="code"></pre>
       </div>
-      <div class="sc-card sc-badge"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg></div><div><b>تم تأكيد موعدك</b><small>الفريق في الطريق إليك</small></div></div>
+      <div class="float-card fc2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z"/></svg></div>
+        <div><strong>جودة واحترافية</strong><small>تصميم يليق بعلامتك</small></div>
+      </div>
+      <div class="float-card fc1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></div>
+        <div><strong>تم الإطلاق بنجاح</strong><small>متجرك جاهز لاستقبال الطلبات</small></div>
+      </div>
     </div>
   </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" fill="currentColor"><path d="M0 60C240 100 480 20 720 40s480 60 720 20v30H0z"/></svg>
 </section>
 
+<!-- ================== Stats ================== -->
 <div class="stats">
   <div class="container">
-    <div class="stats-in reveal">
-      <div class="stat"><b data-count="8">0</b><span>خدمات صيانة ونظافة</span></div>
-      <div class="stat"><b data-count="24" data-suffix=" ساعة">0</b><span>لتأكيد موعدك</span></div>
-      <div class="stat"><b data-count="48" data-suffix=" ساعة">0</b><span>ضمان إعادة التنظيف</span></div>
-      <div class="stat"><b data-count="100" data-suffix="%">0</b><span>مواد آمنة على الأسرة</span></div>
+    <div class="stats-grid reveal">
+      <div class="stat"><b data-count="6">0</b><span>خدمات برمجية متكاملة</span></div>
+      <div class="stat"><b data-count="24" data-suffix=" ساعة">0</b><span>أقصى مدة للرد على طلبك</span></div>
+      <div class="stat"><b data-count="100" data-suffix="٪">0</b><span>ملكية الكود المصدري لك</span></div>
+      <div class="stat"><b data-count="7" data-suffix=" أيام">0</b><span>ضمان الاسترجاع للخدمات الجاهزة</span></div>
     </div>
   </div>
 </div>
 
-<!-- ================== Store ================== -->
-<section id="store">
+<!-- ================== Services ================== -->
+<section id="services">
   <div class="container">
     <div class="sec-head reveal">
-      <span class="eyebrow">خدماتنا</span>
-      <h2>اختر الخدمة وأضفها إلى سلة الحجز</h2>
-      <p>أسعار تبدأ منها، ونؤكد لك السعر النهائي حسب المساحة أو عدد الوحدات قبل التنفيذ.</p>
+      <span class="eyebrow">خدماتنا البرمجية</span>
+      <h2>حلول رقمية متكاملة لكل مرحلة من نمو أعمالك</h2>
+      <p>اختر الخدمة المناسبة، وسنرسل لك عرض سعر مكتوباً بالمواصفات والمدة قبل أي دفع.</p>
     </div>
 
-    <div class="filters reveal" id="filters">
-      <button class="active" data-f="all">الكل</button>
-      <button data-f="clean">النظافة</button>
-      <button data-f="fix">الصيانة</button>
-      <button data-f="sub">عقود المنشآت</button>
-    </div>
+    <div class="services-grid">
+      <article class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></div>
+        <h3>تصميم وتطوير المواقع التعريفية</h3>
+        <p>موقع عصري يعكس هوية منشأتك ويقدّمها باحترافية لعملائك.</p>
+        <ul>
+          <li>تصميم متجاوب مع جميع الأجهزة</li>
+          <li>لوحة تحكم لإدارة المحتوى</li>
+          <li>شهادة أمان SSL وتهيئة أساسية لمحركات البحث</li>
+        </ul>
+        <div class="price"><small>يبدأ من</small><b>2,200</b><span class="cur">ر.س</span></div>
+        <a href="#order" class="btn btn-dark" data-service="تصميم وتطوير موقع تعريفي">اطلب الخدمة</a>
+      </article>
 
-    <div class="products" id="products"></div>
-    <p class="note reveal">الأسعار بالريال السعودي وهي أسعار بداية؛ السعر النهائي يُحدَّد حسب المساحة وعدد الوحدات وحالة الموقع، ويُؤكَّد معك قبل التنفيذ. قطع الغيار تُحتسب بشكل مستقل بعد موافقتك.</p>
+      <article class="svc featured reveal">
+        <span class="badge">الأكثر طلباً</span>
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 01-8 0"/></svg></div>
+        <h3>بناء المتاجر الإلكترونية</h3>
+        <p>متجر متكامل جاهز للبيع من اليوم الأول، متوافق مع الأنظمة السعودية.</p>
+        <ul>
+          <li>ربط بوابات الدفع (مدى، Apple Pay، البطاقات)</li>
+          <li>تكامل مع شركات الشحن</li>
+          <li>صفحات السياسات والبيانات النظامية</li>
+        </ul>
+        <div class="price"><small>يبدأ من</small><b>4,200</b><span class="cur">ر.س</span></div>
+        <a href="#order" class="btn btn-gold" data-service="بناء متجر إلكتروني">اطلب الخدمة</a>
+      </article>
+
+      <article class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+        <h3>تطوير تطبيقات الجوال</h3>
+        <p>تطبيقات أصلية الأداء لنظامي iOS وAndroid بتجربة استخدام سلسة.</p>
+        <ul>
+          <li>المساعدة في النشر على App Store وGoogle Play</li>
+          <li>إشعارات فورية ولوحة تحكم إدارية</li>
+          <li>دعم فني بعد الإطلاق حسب الاتفاق</li>
+        </ul>
+        <div class="price"><small>السعر</small><b style="font-size:1.25rem">حسب المواصفات</b></div>
+        <a href="#order" class="btn btn-dark" data-service="تطوير تطبيق جوال">اطلب الخدمة</a>
+      </article>
+
+      <article class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4 4 0 01-1 7.9"/><path d="M9 14l3-3 3 3M12 11v10"/></svg></div>
+        <h3>نظام المبيعات والمخزون السحابي</h3>
+        <p>أدر مبيعاتك ومخزونك وفواتيرك من أي مكان وفي أي وقت.</p>
+        <ul>
+          <li>فواتير ومبيعات ومخزون في نظام واحد</li>
+          <li>تقارير مبيعات لحظية</li>
+          <li>صلاحيات متعددة للمستخدمين والفروع</li>
+        </ul>
+        <div class="price"><small>اشتراك</small><b>1,450</b><span class="cur">ر.س / سنوياً</span></div>
+        <a href="#order" class="btn btn-dark" data-service="نظام المبيعات والمخزون السحابي">اطلب الخدمة</a>
+      </article>
+
+      <article class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6M14 4l-4 16"/></svg></div>
+        <h3>برمجيات وأنظمة خاصة</h3>
+        <p>نبني لك نظاماً مفصّلاً على احتياجك بالضبط، من الفكرة حتى التشغيل.</p>
+        <ul>
+          <li>دراسة وتحليل متطلبات مجانية</li>
+          <li>تكامل مع الأنظمة الأخرى عبر API</li>
+          <li>نقل ملكية الكود المصدري بعد السداد الكامل</li>
+        </ul>
+        <div class="price"><small>السعر</small><b style="font-size:1.25rem">حسب المشروع</b></div>
+        <a href="#order" class="btn btn-dark" data-service="برمجيات وأنظمة خاصة">اطلب الخدمة</a>
+      </article>
+
+      <article class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <h3>باقة الصيانة والدعم السنوية</h3>
+        <p>راحة بال كاملة: نراقب موقعك أو نظامك ونحافظ عليه آمناً ومستقراً.</p>
+        <ul>
+          <li>نسخ احتياطي أسبوعي لقواعد البيانات</li>
+          <li>مراقبة الأداء وإصلاح الأعطال</li>
+          <li>تحديثات أمنية طوال العام</li>
+        </ul>
+        <div class="price"><small>اشتراك</small><b>1,800</b><span class="cur">ر.س / سنوياً</span></div>
+        <a href="#order" class="btn btn-dark" data-service="باقة الصيانة والدعم السنوية">اطلب الخدمة</a>
+      </article>
+    </div>
+    <p class="note reveal">الأسعار المعروضة أسعار بداية بالريال السعودي، والسعر النهائي يُحدَّد في عرض السعر المكتوب حسب المواصفات.</p>
   </div>
 </section>
 
-<!-- ================== How ================== -->
-<section class="steps-sec" id="how">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="eyebrow">طريقة الحجز</span>
-      <h2>أربع خطوات وبيتك يلمع</h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/></svg></div><h3>اختر الخدمة</h3><p>أضف الخدمات التي تحتاجها إلى سلة الحجز.</p></div>
-      <div class="step reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>حدّد الموعد</h3><p>اكتب الحي والتاريخ المناسب وأرسل الطلب عبر واتساب.</p></div>
-      <div class="step reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div><h3>نؤكد السعر والموعد</h3><p>نتواصل معك خلال 24 ساعة لتأكيد التفاصيل.</p></div>
-      <div class="step reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-4.9 3.6 1.9-5.8L4 8.8h6.1z"/></svg></div><h3>ننفّذ وتقيّم</h3><p>يصل الفريق في موعده، وتدفع بعد إنجاز الخدمة.</p></div>
-    </div>
+<!-- ================== Tech marquee ================== -->
+<div class="tech" aria-hidden="true">
+  <div class="marquee" id="marquee">
+    <span>React</span><span>Next.js</span><span>Flutter</span><span>Laravel</span><span>Odoo</span><span>Node.js</span><span>Python</span><span>WordPress</span><span>Firebase</span><span>PostgreSQL</span><span>Tailwind CSS</span><span>Docker</span>
   </div>
-</section>
+</div>
 
 <!-- ================== Why ================== -->
-<section id="why">
+<section class="why" id="why">
+  <div class="container">
+    <div class="why-visual reveal">
+      <span class="eyebrow" style="color:var(--gold-2)">التزامنا تجاهك</span>
+      <h3>شراكة تقنية واضحة وشفافة من أول رسالة حتى التسليم</h3>
+      <p>نؤمن أن الثقة تُبنى بالوضوح؛ لذلك كل شيء مكتوب ومحدد مسبقاً: السعر والمدة والمواصفات.</p>
+      <div class="mini-list">
+        <div class="mini"><b>0 ر.س</b><span>لا دفع قبل موافقتك على عرض السعر المكتوب</span></div>
+        <div class="mini"><b>1 يوم</b><span>للرد على طلبك ودراسة متطلباتك</span></div>
+        <div class="mini"><b>3 أيام</b><span>حد أقصى لمعالجة أي شكوى</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head reveal" style="text-align:right;margin:0 0 2rem">
+        <span class="eyebrow" style="padding-right:1.6rem;padding-left:0">لماذا روع الشمال؟</span>
+        <h2>لأن مشروعك يستحق أكثر من مجرد كود</h2>
+        <p>نجمع بين الحس التصميمي والخبرة التقنية وفهم احتياجات السوق المحلي.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div>
+          <h4>أمان من الأساس</h4><p>نطبّق أفضل ممارسات الحماية وتشفير البيانات في كل مشروع.</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div>
+          <h4>أداء وسرعة</h4><p>مواقع وتطبيقات سريعة التحميل ومهيّأة لمحركات البحث.</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div>
+          <h4>مصمّم للسوق السعودي</h4><p>واجهات عربية أولاً، وربط مع بوابات الدفع والشحن المحلية.</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <h4>تواصل مباشر</h4><p>تتواصل مع المنفّذ مباشرة دون وسطاء، مع تحديثات منتظمة.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== Process ================== -->
+<section id="process">
   <div class="container">
     <div class="sec-head reveal">
-      <span class="eyebrow">لماذا روع الشمال</span>
-      <h2>خدمة تثق بها داخل بيتك ومنشأتك</h2>
+      <span class="eyebrow">آلية الطلب والتعاقد والدفع</span>
+      <h2>خمس خطوات واضحة من الفكرة إلى الإطلاق</h2>
+      <p>رحلة منظّمة تضمن لك معرفة كل تفصيلة قبل أن تدفع ريالاً واحداً.</p>
     </div>
-    <div class="why-grid">
-      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg></div><h3>فريق مدرّب</h3><p>عمالة نظامية مدرّبة على أعمال التنظيف والصيانة بأمانة واحترافية.</p></div>
-      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7C7 8 5 11 5 14a7 7 0 0014 0c0-3-2-6-7-11.3z"/></svg></div><h3>مواد آمنة</h3><p>منظفات ومعقمات آمنة على الأطفال وكبار السن والحيوانات الأليفة.</p></div>
-      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>معدات حديثة</h3><p>أجهزة غسيل بالبخار والضغط وأدوات صيانة متخصصة.</p></div>
-      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>التزام بالمواعيد</h3><p>نصل في الموعد المتفق عليه ونبلغك مسبقاً بأي تغيير.</p></div>
-      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><h3>ادفع بعد الخدمة</h3><p>الدفع بعد إنجاز العمل ورضاك: مدى، Apple Pay، تحويل أو نقداً.</p></div>
-      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1015.5-6.3L21 3v6h-6"/></svg></div><h3>ضمان الرضا</h3><p>لم تعجبك النتيجة؟ نعيد تنظيف المنطقة مجاناً إذا أبلغتنا خلال 48 ساعة.</p></div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">1</div><h4>إرسال الطلب</h4><p>عبر النموذج أو الواتساب أو البريد الإلكتروني.</p></div>
+      <div class="step reveal"><div class="num">2</div><h4>دراسة المتطلبات</h4><p>نتواصل معك خلال يوم عمل لفهم احتياجك بدقة.</p></div>
+      <div class="step reveal"><div class="num">3</div><h4>عرض سعر مكتوب</h4><p>بالسعر النهائي والمواصفات والمدة وشروط الدفع.</p></div>
+      <div class="step reveal"><div class="num">4</div><h4>الموافقة والدفع</h4><p>بعد موافقتك يتم الدفع وإصدار فاتورة رسمية.</p></div>
+      <div class="step reveal"><div class="num">5</div><h4>التنفيذ والتسليم</h4><p>تسليم خلال المدة المتفق عليها مع فترة مراجعة.</p></div>
     </div>
+    <div class="assure reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p><strong>ضمانك معنا:</strong> لا نطلب أي دفعة قبل موافقتك الصريحة على عرض السعر المكتوب، وجميع الاتفاقات موثّقة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================== Order ================== -->
+<section class="order" id="order" style="background:#fff">
+  <div class="container">
+    <div class="order-info reveal">
+      <span class="eyebrow">ابدأ الآن</span>
+      <h2>أخبرنا عن مشروعك، ودع الباقي علينا</h2>
+      <p>املأ النموذج وسيصلنا طلبك مباشرة عبر الواتساب، ونرد عليك خلال يوم عمل واحد بحد أقصى.</p>
+      <a class="contact-line" data-wa href="#">
+        <div class="ic ic-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg></div>
+        <div><small>واتساب / جوال</small><strong data-phone-text></strong></div>
+      </a>
+      <a class="contact-line" data-mail href="#">
+        <div class="ic ic-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <div><small>البريد الإلكتروني</small><strong data-email-text></strong></div>
+      </a>
+      <div class="contact-line">
+        <div class="ic ic-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><small>أوقات الدعم</small><strong style="direction:rtl">الأحد – الخميس، 9 صباحاً – 5 مساءً</strong></div>
+      </div>
+    </div>
+
+    <form class="card reveal" id="orderForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="fName">الاسم / اسم المنشأة *</label>
+          <input id="fName" required placeholder="مثال: محمد العتيبي">
+        </div>
+        <div class="field">
+          <label for="fPhone">رقم الجوال *</label>
+          <input id="fPhone" type="tel" required placeholder="05XXXXXXXX" pattern="^(05|9665|\+9665)[0-9]{8}$" dir="ltr" style="text-align:right">
+        </div>
+        <div class="field">
+          <label for="fEmail">البريد الإلكتروني</label>
+          <input id="fEmail" type="email" placeholder="name@example.com" dir="ltr" style="text-align:right">
+        </div>
+        <div class="field">
+          <label for="fService">الخدمة المطلوبة *</label>
+          <select id="fService" required>
+            <option value="">اختر الخدمة</option>
+            <option>تصميم وتطوير موقع تعريفي</option>
+            <option>بناء متجر إلكتروني</option>
+            <option>تطوير تطبيق جوال</option>
+            <option>نظام المبيعات والمخزون السحابي</option>
+            <option>برمجيات وأنظمة خاصة</option>
+            <option>باقة الصيانة والدعم السنوية</option>
+            <option>استشارة تقنية</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="fDesc">وصف المشروع *</label>
+          <textarea id="fDesc" required placeholder="اكتب نبذة عن فكرتك، والمزايا التي تحتاجها، والموعد المتوقع..."></textarea>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="fAgree" required>
+          <span>أوافق على <a data-open="terms">الشروط والأحكام</a> و<a data-open="privacy">سياسة الخصوصية</a> و<a data-open="refund">سياسة الإلغاء والاسترجاع</a>.</span>
+        </label>
+      </div>
+      <button type="submit" class="btn btn-gold">
+        إرسال الطلب عبر واتساب
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+      </button>
+      <p class="form-hint" id="formHint">سيتم فتح واتساب برسالة جاهزة تحتوي على تفاصيل طلبك.</p>
+    </form>
   </div>
 </section>
 
 <!-- ================== FAQ ================== -->
-<section id="faq" style="background:#fff">
+<section class="faq" id="faq" style="background:var(--bg)">
   <div class="container">
     <div class="sec-head reveal">
       <span class="eyebrow">الأسئلة الشائعة</span>
-      <h2>كل ما تحتاج معرفته قبل الحجز</h2>
+      <h2>إجابات سريعة لأكثر ما يسألنا عنه العملاء</h2>
     </div>
     <div class="faq-list">
-      <details class="reveal" open><summary>هل أدفع عند إرسال الحجز؟</summary><p>لا. إرسال الحجز لا يتطلب أي دفع؛ نتواصل معك لتأكيد السعر والموعد، والدفع يكون بعد إنجاز الخدمة.</p></details>
-      <details class="reveal"><summary>كيف يُحدَّد السعر النهائي؟</summary><p>حسب المساحة وعدد الغرف أو الوحدات وحالة الموقع. الأسعار المعروضة أسعار بداية، ونؤكد السعر النهائي معك قبل البدء، ولا نضيف أي مبلغ دون موافقتك.</p></details>
-      <details class="reveal"><summary>هل تحضرون المواد والمعدات؟</summary><p>نعم، يحضر الفريق جميع مواد التنظيف والمعدات اللازمة. أما قطع الغيار في أعمال الصيانة فتُحتسب بشكل مستقل بعد موافقتك.</p></details>
-      <details class="reveal"><summary>ما المناطق التي تخدمونها؟</summary><p>نخدم مدينة حائل والمناطق القريبة منها، ويمكنك التواصل معنا للتأكد من تغطية حيّك.</p></details>
-      <details class="reveal"><summary>هل يمكنني إلغاء الحجز أو تغيير الموعد؟</summary><p>نعم، مجاناً إذا أبلغتنا قبل الموعد بـ 12 ساعة على الأقل، وفق <a data-open="refund" href="#" style="color:var(--teal);font-weight:700">سياسة الإلغاء والاسترجاع</a>.</p></details>
-      <details class="reveal"><summary>هل تقدّمون عقوداً للشركات والمنشآت؟</summary><p>نعم، نقدّم عقود نظافة وصيانة دورية شهرية أو سنوية للمكاتب والمحلات والعمائر، بعد معاينة مجانية للموقع.</p></details>
+      <details class="reveal" open><summary>كم تستغرق مدة تنفيذ الموقع أو المتجر؟</summary><p>يستغرق الموقع التعريفي عادةً من 7 إلى 14 يوم عمل، والمتجر الإلكتروني من 14 إلى 30 يوم عمل، وتُحدَّد المدة الدقيقة في عرض السعر المكتوب حسب المواصفات.</p></details>
+      <details class="reveal"><summary>هل يجب أن أدفع قبل استلام عرض السعر؟</summary><p>لا إطلاقاً. نرسل لك عرض سعر مكتوباً بالسعر النهائي والمواصفات والمدة، ولا يُطلب أي دفع إلا بعد موافقتك عليه.</p></details>
+      <details class="reveal"><summary>هل الأسعار تشمل ضريبة القيمة المضافة؟</summary><p>المنشأة غير مسجّلة حالياً في ضريبة القيمة المضافة، لذلك لا تُضاف أي ضريبة على الأسعار المعروضة.</p></details>
+      <details class="reveal"><summary>هل أمتلك الكود المصدري بعد التسليم؟</summary><p>نعم، في مشاريع البرمجيات الخاصة تنتقل ملكية الكود المصدري بالكامل إليك بعد السداد الكامل لقيمة المشروع.</p></details>
+      <details class="reveal"><summary>ما طرق الدفع المتاحة؟</summary><p>التحويل البنكي، وروابط الدفع الإلكترونية (مدى، فيزا، ماستركارد، Apple Pay)، وتصدر فاتورة رسمية لكل عملية دفع.</p></details>
+      <details class="reveal"><summary>هل تقدّمون دعماً فنياً بعد الإطلاق؟</summary><p>نعم، يشمل كل مشروع فترة مراجعة بعد التسليم، ويمكنك الاشتراك في باقة الصيانة والدعم السنوية لاستمرار المتابعة والتحديثات.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ================== Legal ================== -->
-<section class="legal" id="contact" style="padding-top:0">
-  <div class="container legal-grid">
+<!-- ================== Complaints & Official data ================== -->
+<section class="legal" id="legal">
+  <div class="container">
     <div class="panel reveal">
-      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M12 7v4M12 14h.01"/></svg> الشكاوى وحماية المستهلك</h3>
-      <p>نلتزم بمعالجة أي ملاحظة بسرعة وشفافية.</p>
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M12 7v4M12 14h.01"/></svg> استقبال الشكاوى وحماية المستهلك</h3>
+      <p>رضاك أولويتنا، ونلتزم بمعالجة أي ملاحظة بسرعة وشفافية.</p>
       <ol class="c-steps">
-        <li><span>أرسل شكواك عبر الواتساب <a data-wa href="#"><span class="ltr" data-phone-text></span></a><span data-email-wrap> أو البريد <a data-mail data-email-text href="#"></a></span>، مع ذكر رقم الجوال وتاريخ الخدمة.</span></li>
-        <li><span>نؤكد الاستلام ونرد خلال <strong>3 أيام عمل</strong> كحد أقصى.</span></li>
-        <li><span>عند عدم الرضا يحق لك التصعيد لوزارة التجارة عبر <a href="https://mc.gov.sa" target="_blank" rel="noopener">«بلاغ تجاري»</a>.</span></li>
-        <li><span>بياناتك محمية وفق <a data-open="privacy" href="#">سياسة الخصوصية</a>.</span></li>
+        <li><span>أرسل شكواك عبر الواتساب<span data-email-wrap> أو البريد الإلكتروني <a data-mail data-email-text href="#"></a></span>، مع ذكر رقم الطلب وتفاصيل المشكلة.</span></li>
+        <li><span>نؤكد استلام الشكوى ونرد عليها خلال <strong>3 أيام عمل</strong> كحد أقصى.</span></li>
+        <li><span>في حال عدم الرضا عن المعالجة، يحق لك التصعيد إلى وزارة التجارة عبر تطبيق أو موقع <a href="https://mc.gov.sa" target="_blank" rel="noopener">«بلاغ تجاري»</a>.</span></li>
+        <li><span>نحافظ على سرية بياناتك وفق <a data-open="privacy" href="#">سياسة الخصوصية وحماية البيانات</a>.</span></li>
       </ol>
     </div>
-    <div class="panel reveal">
+
+    <div class="panel reveal" id="contact">
       <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h4"/></svg> البيانات الرسمية للمنشأة</h3>
-      <p>وفق متطلبات نظام التجارة الإلكترونية.</p>
+      <p>بيانات موثّقة وفق متطلبات نظام التجارة الإلكترونية.</p>
       <table class="data-table">
         <tr><th>اسم المنشأة (حسب السجل)</th><td>مؤسسة روع الشمال للصيانة والنظافة</td></tr>
-        <tr><th>نوع الكيان</th><td>مؤسسة فردية</td></tr>
+        <tr><th>نوع الكيان</th><td>مؤسسة فردية – سجل رئيسي</td></tr>
         <tr><th>الرقم الوطني الموحد</th><td><span class="ltr">7042459607</span><span class="verified">● نشط</span></td></tr>
         <tr><th>تاريخ الإصدار</th><td><span class="ltr">09/11/2024</span></td></tr>
-        <tr><th>النشاط</th><td>الصيانة والنظافة العامة</td></tr>
-        <tr><th>العنوان الوطني</th><td data-address-text></td></tr>
-        <tr><th>ضريبة القيمة المضافة</th><td>غير مسجّلة – لا تُضاف ضريبة</td></tr>
+                <tr><th>العنوان الوطني</th><td data-address-text></td></tr>
+        <tr><th>ضريبة القيمة المضافة</th><td>غير مسجّلة – لا تُضاف ضريبة على الأسعار</td></tr>
         <tr><th>الجوال / واتساب</th><td><span class="ltr" data-phone-text></span></td></tr>
-        <tr data-email-wrap><th>البريد الإلكتروني</th><td><span class="ltr" data-email-text></span></td></tr>
-        <tr><th>أوقات العمل</th><td>السبت – الخميس، 8 ص – 8 م</td></tr>
+        <tr><th>البريد الإلكتروني</th><td><span class="ltr" data-email-text></span></td></tr>
       </table>
     </div>
   </div>
 </section>
 
-<div class="cta">
+<!-- ================== CTA band ================== -->
+<div class="cta-band">
   <div class="container">
-    <div class="cta-in reveal">
-      <div><h2>جاهز لبيت أنظف وأجهزة تعمل بكفاءة؟</h2><p>احجز الآن وادفع بعد إنجاز الخدمة.</p></div>
-      <a href="#store" class="btn btn-main">احجز خدمتك</a>
+    <div class="cta-inner reveal">
+      <div>
+        <h2>جاهز لإطلاق مشروعك الرقمي؟</h2>
+        <p>استشارتك الأولى ودراسة متطلباتك مجانية بالكامل.</p>
+      </div>
+      <a data-wa href="#" class="btn btn-gold">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg>
+        تحدّث معنا على واتساب
+      </a>
     </div>
   </div>
 </div>
@@ -522,17 +698,19 @@ dialog::backdrop{background:rgba(10,26,58,.6);backdrop-filter:blur(3px)}
   <div class="container">
     <div class="foot-grid">
       <div>
-        <a href="#home" class="brand"><div class="brand-mark">ر</div><div class="brand-text"><strong>مؤسسة روع الشمال</strong><small>للصيانة والنظافة – احجز أونلاين</small></div></a>
-        <p>متجر إلكتروني لحجز خدمات الصيانة والنظافة للمنازل والمنشآت في حائل وما حولها.</p>
-        <div class="pay-row"><span>مدى</span><span>VISA</span><span>Apple Pay</span><span>تحويل بنكي</span><span>نقداً</span></div>
+        <a href="#home" class="brand">
+          <div class="brand-mark"><span>ر</span></div>
+          <div class="brand-text"><strong>مؤسسة روع الشمال</strong><small>للبرمجة الحاسوبية والحلول الرقمية</small></div>
+        </a>
+        <p>نقدّم حلولاً برمجية وتقنية متكاملة للأفراد والمنشآت في المملكة العربية السعودية، بجودة عالية وشفافية كاملة.</p>
       </div>
       <div>
-        <h4>الخدمات</h4>
+        <h4>روابط سريعة</h4>
         <ul>
-          <li><a href="#store">جميع الخدمات</a></li>
-          <li><a href="#how">طريقة الحجز</a></li>
+          <li><a href="#services">خدماتنا</a></li>
+          <li><a href="#process">آلية التعاقد</a></li>
+          <li><a href="#order">طلب خدمة</a></li>
           <li><a href="#faq">الأسئلة الشائعة</a></li>
-          <li><button data-cart-open>سلة الحجز</button></li>
         </ul>
       </div>
       <div>
@@ -541,16 +719,15 @@ dialog::backdrop{background:rgba(10,26,58,.6);backdrop-filter:blur(3px)}
           <li><button data-open="terms">الشروط والأحكام</button></li>
           <li><button data-open="privacy">سياسة الخصوصية</button></li>
           <li><button data-open="refund">الإلغاء والاسترجاع</button></li>
-          <li><button data-open="payment">الدفع والتعاقد</button></li>
+          <li><button data-open="payment">التعاقد والدفع</button></li>
         </ul>
       </div>
       <div>
         <h4>تواصل معنا</h4>
         <ul>
-          <li><a data-wa href="#"><span class="ltr" data-phone-text></span></a></li>
-          <li data-email-wrap><a data-mail href="#" data-email-text></a></li>
-          <li data-address-text></li>
-          <li>السبت – الخميس، 8 ص – 8 م</li>
+          <li><a data-wa href="#"><span dir="ltr" data-phone-text></span></a></li>
+          <li><a data-mail href="#" data-email-text></a></li>
+          <li>الأحد – الخميس<br>9:00 ص – 5:00 م</li>
         </ul>
       </div>
     </div>
@@ -561,78 +738,55 @@ dialog::backdrop{background:rgba(10,26,58,.6);backdrop-filter:blur(3px)}
   </div>
 </footer>
 
-<a data-wa href="#" class="wa-float" aria-label="تواصل عبر واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg></a>
+<a data-wa href="#" class="wa-float" aria-label="تواصل عبر واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg>
+</a>
 <button class="to-top" id="toTop" aria-label="العودة للأعلى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-
-<!-- ================== Cart drawer ================== -->
-<div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="سلة الحجز">
-  <div class="dr-head"><h3>سلة الحجز</h3><button class="x" id="drClose" aria-label="إغلاق">×</button></div>
-  <div class="dr-body">
-    <div id="cartItems"></div>
-    <form class="checkout" id="checkout" novalidate>
-      <h4>بيانات الحجز</h4>
-      <div class="field"><label for="cName">الاسم / اسم المنشأة *</label><input id="cName" required placeholder="مثال: محمد العتيبي"></div>
-      <div class="field"><label for="cPhone">رقم الجوال *</label><input id="cPhone" type="tel" required placeholder="05XXXXXXXX" dir="ltr" style="text-align:right"></div>
-      <div class="field"><label for="cCity">الحي / الموقع *</label><input id="cCity" required placeholder="مثال: حائل – حي الزبارة"></div>
-      <div class="field"><label for="cDate">التاريخ المفضّل</label><input id="cDate" type="date"></div>
-      <div class="field"><label for="cNotes">تفاصيل إضافية</label><textarea id="cNotes" placeholder="مثال: شقة 4 غرف، عدد المكيفات 3، وقت مفضّل بعد العصر..."></textarea></div>
-      <label class="check"><input type="checkbox" id="cAgree"><span>أوافق على <a data-open="terms">الشروط والأحكام</a> و<a data-open="privacy">سياسة الخصوصية</a> و<a data-open="refund">سياسة الاسترجاع</a>.</span></label>
-    </form>
-  </div>
-  <div class="dr-foot">
-    <div class="sum"><span>الإجمالي التقديري</span><b id="cartTotal">0 ر.س</b></div>
-    <p class="sum-note" id="sumNote">لا يُطلب أي دفع الآن — الدفع بعد إنجاز الخدمة.</p>
-    <button class="btn btn-main" id="sendOrder" type="button">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg>
-      إرسال الحجز عبر واتساب</button>
-    <p class="hint" id="hint"></p>
-  </div>
-</aside>
-
-<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg><span id="toastText"></span></div>
 
 <!-- ================== Policy modals ================== -->
 <dialog id="terms">
-  <div class="modal-head"><h3>الشروط والأحكام</h3><button class="x" data-close aria-label="إغلاق">×</button></div>
+  <div class="modal-head"><h3>الشروط والأحكام (اتفاقية الاستخدام)</h3><button data-close aria-label="إغلاق">×</button></div>
   <div class="modal-body">
     <p class="upd">آخر تحديث: ديسمبر 2026</p>
-    <p>باستخدامك هذا المتجر أو حجزك لأي من خدماته، فإنك توافق على الشروط التالية الصادرة عن مؤسسة روع الشمال للصيانة والنظافة (الرقم الوطني الموحد 7042459607).</p>
-    <h4>1. الحجز والتأكيد</h4><p>إرسال الحجز من السلة لا يُعد عقداً ملزماً؛ يصبح الحجز مؤكداً بعد اتفاقنا معك على السعر النهائي والموعد.</p>
-    <h4>2. الأسعار</h4><p>الأسعار المعروضة أسعار بداية بالريال السعودي، ويُحدَّد السعر النهائي حسب المساحة وعدد الوحدات وحالة الموقع. قطع الغيار تُحتسب بشكل مستقل بعد موافقة العميل.</p>
-    <h4>3. التزامات العميل</h4><ul><li>تقديم عنوان ومعلومات صحيحة وتسهيل دخول الفريق في الموعد.</li><li>توفير الماء والكهرباء في موقع العمل.</li><li>حفظ المقتنيات الثمينة والمستندات قبل بدء العمل.</li></ul>
-    <h4>4. المسؤولية</h4><p>نلتزم بالعناية الكاملة بممتلكاتك، وفي حال حدوث ضرر ناتج عن خطأ الفريق نتحمل إصلاحه أو تعويضه وفق تقدير عادل. لا نتحمل مسؤولية الأعطال القائمة مسبقاً أو الناتجة عن سوء الاستخدام.</p>
+    <p>باستخدامك هذا الموقع أو طلبك لأي من خدماتنا، فإنك توافق على الشروط التالية الصادرة عن مؤسسة روع الشمال للصيانة والنظافة (الرقم الوطني الموحد 7042459607).</p>
+    <h4>1. نطاق الخدمات</h4><p>تُقدَّم الخدمات البرمجية وفق المواصفات المحددة في عرض السعر المكتوب المعتمد من العميل، وأي إضافات خارج النطاق تُسعَّر بشكل مستقل.</p>
+    <h4>2. التزامات العميل</h4><ul><li>تقديم معلومات صحيحة ومحتوى نظامي لا ينتهك حقوق الغير.</li><li>تزويدنا بالمحتوى والمواد اللازمة في المواعيد المتفق عليها.</li><li>سداد المستحقات وفق شروط الدفع المتفق عليها.</li></ul>
+    <h4>3. الملكية الفكرية</h4><p>تنتقل ملكية التصاميم والكود المصدري الخاص بالمشروع إلى العميل بعد السداد الكامل، باستثناء الأدوات والمكتبات مفتوحة المصدر أو المرخّصة من أطراف ثالثة.</p>
+    <h4>4. حدود المسؤولية</h4><p>لا تتحمل المؤسسة مسؤولية الأضرار الناتجة عن سوء استخدام العميل للنظام، أو أعطال خدمات الأطراف الثالثة (الاستضافة، بوابات الدفع، الشحن).</p>
     <h4>5. النظام الحاكم</h4><p>تخضع هذه الشروط لأنظمة المملكة العربية السعودية، ومنها نظام التجارة الإلكترونية ونظام حماية البيانات الشخصية.</p>
   </div>
 </dialog>
+
 <dialog id="privacy">
-  <div class="modal-head"><h3>سياسة الخصوصية</h3><button class="x" data-close aria-label="إغلاق">×</button></div>
+  <div class="modal-head"><h3>سياسة الخصوصية وحماية البيانات</h3><button data-close aria-label="إغلاق">×</button></div>
   <div class="modal-body">
     <p class="upd">آخر تحديث: ديسمبر 2026</p>
-    <h4>البيانات التي نجمعها</h4><p>الاسم، ورقم الجوال، والحي أو الموقع، وتفاصيل الخدمة التي تقدّمها طوعاً عند الحجز. يحفظ المتجر محتوى السلة في متصفحك فقط.</p>
-    <h4>استخدام البيانات</h4><ul><li>التواصل معك لتأكيد الحجز وتنفيذ الخدمة.</li><li>إصدار الفواتير والوفاء بالمتطلبات النظامية.</li><li>إرسال عروض تسويقية فقط بعد موافقتك الصريحة.</li></ul>
-    <h4>حماية البيانات</h4><p>نطبّق إجراءات لحماية بياناتك، ولا نبيعها أو نشاركها مع أي طرف إلا بما يقتضيه تنفيذ الخدمة أو النظام.</p>
-    <h4>حقوقك</h4><p>يحق لك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها بالتواصل معنا، وفق نظام حماية البيانات الشخصية في المملكة.</p>
+    <h4>البيانات التي نجمعها</h4><p>الاسم، ورقم الجوال، والبريد الإلكتروني، وتفاصيل المشروع التي تقدّمها طوعاً عند طلب الخدمة.</p>
+    <h4>استخدام البيانات</h4><ul><li>التواصل معك بخصوص طلبك وتنفيذ الخدمة.</li><li>إصدار الفواتير والوفاء بالمتطلبات النظامية.</li><li>إرسال عروض تسويقية فقط بعد موافقتك الصريحة.</li></ul>
+    <h4>حماية البيانات</h4><p>نحتفظ ببياناتك طوال مدة التعاقد إضافة إلى المدة التي تتطلبها الأنظمة، ونطبّق إجراءات تقنية وتنظيمية لحمايتها، ولا نبيع بياناتك أو نشاركها مع أي طرف إلا بما يقتضيه تنفيذ الخدمة أو النظام.</p>
+    <h4>حقوقك</h4><p>يحق لك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها بالتواصل معنا عبر البريد الإلكتروني، وفق نظام حماية البيانات الشخصية في المملكة.</p>
   </div>
 </dialog>
+
 <dialog id="refund">
-  <div class="modal-head"><h3>سياسة الإلغاء والاسترجاع</h3><button class="x" data-close aria-label="إغلاق">×</button></div>
+  <div class="modal-head"><h3>سياسة الإلغاء والاسترجاع</h3><button data-close aria-label="إغلاق">×</button></div>
   <div class="modal-body">
     <p class="upd">آخر تحديث: ديسمبر 2026</p>
-    <h4>الإلغاء وتغيير الموعد</h4><p>يحق للعميل إلغاء الحجز أو تغيير موعده مجاناً قبل الموعد بـ 12 ساعة على الأقل. عند الإلغاء بعد وصول الفريق قد تُحتسب رسوم زيارة يُبلَّغ بها العميل مسبقاً.</p>
-    <h4>ضمان الرضا</h4><p>إذا لم تكن راضياً عن نتيجة التنظيف، أبلغنا خلال 48 ساعة وسنعيد تنظيف المنطقة المعنية مجاناً. أعمال الصيانة مضمونة لمدة 30 يوماً على المصنعية.</p>
-    <h4>الاسترداد</h4><p>في العقود والخدمات المدفوعة مقدماً، تُعاد المبالغ المستحقة خلال 14 يوماً من اعتماد طلب الاسترجاع، وبنفس وسيلة الدفع الأصلية.</p>
+    <h4>الاشتراكات والخدمات الجاهزة</h4><p>يحق للعميل طلب الإلغاء واسترداد المبلغ كاملاً خلال 7 أيام من الدفع، بشرط عدم تفعيل الخدمة أو البدء في استخدامها.</p>
+    <h4>مشاريع التطوير الخاصة</h4><p>يمكن الإلغاء واسترداد المبلغ كاملاً قبل بدء العمل. بعد بدء التنفيذ يُحتسب ما تم إنجازه وفق مراحل المشروع المحددة في عرض السعر، ويُعاد المتبقي.</p>
+    <h4>آلية الاسترداد</h4><p>تُعاد المبالغ المستحقة خلال 14 يوماً من اعتماد طلب الاسترجاع، وبنفس وسيلة الدفع الأصلية.</p>
   </div>
 </dialog>
+
 <dialog id="payment">
-  <div class="modal-head"><h3>الدفع</h3><button class="x" data-close aria-label="إغلاق">×</button></div>
+  <div class="modal-head"><h3>سياسة التعاقد والدفع</h3><button data-close aria-label="إغلاق">×</button></div>
   <div class="modal-body">
     <p class="upd">آخر تحديث: ديسمبر 2026</p>
     <ul>
-      <li>يُؤكَّد السعر النهائي مع العميل قبل بدء التنفيذ.</li>
-      <li>الدفع بعد إنجاز الخدمة: مدى، فيزا، Apple Pay، تحويل بنكي أو نقداً.</li>
-      <li>عقود المنشآت الدورية تُدفع شهرياً أو حسب ما يُتفق عليه في العقد.</li>
-      <li>تصدر فاتورة لكل عملية دفع.</li>
+      <li>يُرسل للعميل عرض سعر مكتوب يتضمن السعر النهائي والمواصفات ومدة التنفيذ وشروط الدفع.</li>
+      <li>لا يُطلب أي دفع قبل موافقة العميل الصريحة على عرض السعر.</li>
+      <li>يمكن تقسيم الدفع على مراحل في المشاريع الكبيرة حسب ما يتفق عليه في العرض.</li>
+      <li>تصدر فاتورة رسمية لكل دفعة، والأسعار بالريال السعودي.</li>
       <li>المنشأة غير مسجّلة في ضريبة القيمة المضافة، فلا تُضاف ضريبة على الأسعار.</li>
     </ul>
   </div>
@@ -640,193 +794,116 @@ dialog::backdrop{background:rgba(10,26,58,.6);backdrop-filter:blur(3px)}
 
 <script>
 /* ===================================================================
-   بيانات التواصل — عدّلها هنا فقط وستتحدث في كل الصفحة
-   (اترك email فارغاً "" لإخفاء البريد)
+   بيانات التواصل — عدّلها هنا فقط وستتحدث في جميع أنحاء الصفحة
    =================================================================== */
 const CONFIG = {
-  phone: "966551882293",
-  phoneDisplay: "+966 55 188 2293",
-  email: "",
-  address: "حائل"
+  phone:   "966551882293",          // رقم الواتساب بالصيغة الدولية بدون +
+  phoneDisplay: "+966 55 188 2293", // طريقة عرض الرقم
+  email:   "",                      // البريد الإلكتروني (فارغ = مخفي)
+  address: "حائل"                   // العنوان الوطني
 };
 
-/* ===================== المنتجات ===================== */
-const ICONS = {
-  home:'<path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',
-  sofa:'<path d="M4 11V8a3 3 0 013-3h10a3 3 0 013 3v3M2 11h20v6H2zM5 17v2M19 17v2"/>',
-  drop:'<path d="M12 2.7C7 8 5 11 5 14a7 7 0 0014 0c0-3-2-6-7-11.3z"/>',
-  build:'<path d="M2 20h20M5 20V9l7-5 7 5v11M9 20v-5h6v5"/><path d="M17 4l3-2"/>',
-  ac:'<path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/>',
-  pipe:'<path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
-  bolt:'<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>',
-  store:'<path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 01-8 0"/>',
-  doc:'<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h4"/>'
-};
-const PRODUCTS = [
-  {id:"home",  cat:"clean", catName:"النظافة", g:"g1", icon:"home",  name:"تنظيف الشقق والفلل", desc:"تنظيف شامل للغرف والمطابخ ودورات المياه والأرضيات.", feat:["تعقيم المطابخ ودورات المياه","تنظيف النوافذ والأرضيات","مواد ومعدات من الفريق"], price:350, tag:"🔥 الأكثر طلباً"},
-  {id:"sofa",  cat:"clean", catName:"النظافة", g:"g2", icon:"sofa",  name:"غسيل الكنب والسجاد", desc:"غسيل بالبخار يزيل البقع والروائح ويعقّم الأقمشة.", feat:["غسيل بالبخار والشفط","إزالة البقع والروائح","تجفيف سريع"], price:150},
-  {id:"tank",  cat:"clean", catName:"النظافة", g:"g5", icon:"drop",  name:"تنظيف وتعقيم الخزانات", desc:"تنظيف الخزانات العلوية والأرضية وتعقيمها بمواد آمنة.", feat:["شفط الرواسب والطين","تعقيم بمواد معتمدة","فحص التسربات"], price:250},
-  {id:"after", cat:"clean", catName:"النظافة", g:"g4", icon:"build", name:"تنظيف ما بعد البناء والترميم", desc:"إزالة مخلفات الدهان والإسمنت وتجهيز المكان للسكن.", feat:["إزالة بقايا الدهان والجبس","تلميع الأرضيات والزجاج","السعر بعد المعاينة"], price:0},
-  {id:"ac",    cat:"fix",   catName:"الصيانة", g:"g3", icon:"ac",    name:"تنظيف وصيانة المكيفات", desc:"غسيل المكيفات وفحص الأداء والتبريد. السعر لكل وحدة.", feat:["غسيل الفلاتر والوحدة","فحص الغاز والتبريد","مكيفات سبليت وشباك"], price:99, per:"للوحدة"},
-  {id:"plumb", cat:"fix",   catName:"الصيانة", g:"g8", icon:"pipe",  name:"صيانة السباكة", desc:"كشف التسربات وإصلاح الخلاطات والمغاسل وتسليك المجاري.", feat:["كشف وإصلاح التسربات","تركيب وتبديل الأدوات الصحية","قطع الغيار بعد موافقتك"], price:100, per:"للزيارة"},
-  {id:"elec",  cat:"fix",   catName:"الصيانة", g:"g7", icon:"bolt",  name:"صيانة الكهرباء", desc:"إصلاح الأعطال وتركيب الإنارة والأفياش والقواطع.", feat:["تشخيص الأعطال","تركيب الإنارة والأفياش","قطع الغيار بعد موافقتك"], price:100, per:"للزيارة"},
-  {id:"contract", cat:"sub", catName:"عقود المنشآت", g:"g6", icon:"doc", name:"عقود نظافة وصيانة دورية", desc:"عقود شهرية أو سنوية للمكاتب والمحلات والعمائر.", feat:["معاينة مجانية للموقع","زيارات مجدولة","تقرير بعد كل زيارة"], price:0, tag:"للمنشآت"}
-];
-
-const fmt = n => n.toLocaleString("en-US");
-const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
-const priceTxt = p => p.price ? `${fmt(p.price)} ر.س${p.per ? " / " + p.per : ""}` : "بعد المعاينة";
-
-/* contact wiring */
-const waLink = m => `https://wa.me/${CONFIG.phone}${m ? "?text=" + encodeURIComponent(m) : ""}`;
-document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink("السلام عليكم، أرغب بالاستفسار عن خدمات الصيانة والنظافة."); a.target = "_blank"; a.rel = "noopener"; });
+const waLink = (msg) => `https://wa.me/${CONFIG.phone}${msg ? "?text=" + encodeURIComponent(msg) : ""}`;
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink("السلام عليكم، أرغب في الاستفسار عن خدماتكم."); a.target = "_blank"; a.rel = "noopener"; });
+if (!CONFIG.email) { document.querySelectorAll("[data-email-wrap]").forEach(e => e.remove()); document.querySelectorAll("[data-mail],[data-email-text]").forEach(e => { const p = e.closest(".contact-line, tr, li"); if (p) p.remove(); }); }
+document.querySelectorAll("[data-mail]").forEach(a => a.href = "mailto:" + CONFIG.email);
 document.querySelectorAll("[data-phone-text]").forEach(e => e.textContent = CONFIG.phoneDisplay);
+document.querySelectorAll("[data-email-text]").forEach(e => e.textContent = CONFIG.email);
 document.querySelectorAll("[data-address-text]").forEach(e => e.textContent = CONFIG.address);
-if (CONFIG.email) {
-  document.querySelectorAll("[data-mail]").forEach(a => a.href = "mailto:" + CONFIG.email);
-  document.querySelectorAll("[data-email-text]").forEach(e => e.textContent = CONFIG.email);
-} else document.querySelectorAll("[data-email-wrap]").forEach(e => e.remove());
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* render products */
-const grid = document.getElementById("products");
-grid.innerHTML = PRODUCTS.map(p => `
-  <article class="product reveal" data-cat="${p.cat}">
-    <div class="p-media ${p.g}">${p.tag ? `<span class="p-tag ${p.id === "home" ? "hot" : ""}">${p.tag}</span>` : ""}${svg(p.icon)}</div>
-    <div class="p-body">
-      <span class="p-cat">${p.catName}</span>
-      <h3>${p.name}</h3>
-      <p>${p.desc}</p>
-      <ul class="p-feat">${p.feat.map(f => `<li>${f}</li>`).join("")}</ul>
-      <div class="p-foot">
-        <div class="p-price">${p.price
-          ? `<small>يبدأ من</small><b>${fmt(p.price)}</b><span class="cur">ر.س${p.per ? " / " + p.per : ""}</span>`
-          : `<small>السعر</small><b class="q">بعد المعاينة</b>`}</div>
-        <button class="add" data-add="${p.id}"></button>
-      </div>
-    </div>
-  </article>`).join("");
-
-/* filters */
-document.getElementById("filters").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("active", x === b));
-  document.querySelectorAll(".product").forEach(c => c.classList.toggle("hide", b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f));
-});
-
-/* ===================== السلة ===================== */
-let cart = [];
-try { cart = JSON.parse(localStorage.getItem("rs-cart") || "[]").filter(id => PRODUCTS.some(p => p.id === id)); } catch (e) {}
-const save = () => { try { localStorage.setItem("rs-cart", JSON.stringify(cart)); } catch (e) {} };
-const cartBtn = document.getElementById("cartBtn"), countEl = document.getElementById("cartCount");
-const drawer = document.getElementById("drawer"), overlay = document.getElementById("overlay");
-const ADD_HTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> أضف للسلة`;
-const ADDED_HTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> في السلة`;
-
-function render() {
-  countEl.textContent = cart.length;
-  countEl.classList.toggle("show", cart.length > 0);
-  document.querySelectorAll("[data-add]").forEach(b => {
-    const inCart = cart.includes(b.dataset.add);
-    b.classList.toggle("added", inCart);
-    b.innerHTML = inCart ? ADDED_HTML : ADD_HTML;
-  });
-  const items = cart.map(id => PRODUCTS.find(p => p.id === id));
-  document.getElementById("cartItems").innerHTML = items.length ? items.map(p => `
-    <div class="c-item">
-      <div class="c-thumb ${p.g}">${svg(p.icon)}</div>
-      <div class="c-info"><b>${p.name}</b><small>${priceTxt(p)}</small></div>
-      <button class="c-del" data-del="${p.id}" aria-label="حذف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
-    </div>`).join("")
-    : `<div class="empty"><div class="ic">${svg("store")}</div><b>سلتك فارغة</b><p>أضف خدمة لتبدأ حجزك.</p></div>`;
-  document.getElementById("checkout").style.display = items.length ? "grid" : "none";
-  const total = items.reduce((s, p) => s + p.price, 0);
-  const quoted = items.some(p => !p.price);
-  document.getElementById("cartTotal").textContent = fmt(total) + " ر.س" + (quoted ? " +" : "");
-  document.getElementById("sumNote").textContent = quoted
-    ? "بعض الخدمات تُسعَّر بعد المعاينة. لا يُطلب أي دفع الآن."
-    : "لا يُطلب أي دفع الآن — الدفع بعد إنجاز الخدمة.";
-  document.getElementById("sendOrder").disabled = !items.length;
-  document.getElementById("sendOrder").style.opacity = items.length ? 1 : .5;
-}
-let toastT;
-function toast(msg) {
-  const t = document.getElementById("toast");
-  document.getElementById("toastText").textContent = msg;
-  t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2200);
-}
-grid.addEventListener("click", e => {
-  const b = e.target.closest("[data-add]"); if (!b) return;
-  const id = b.dataset.add, p = PRODUCTS.find(x => x.id === id);
-  if (cart.includes(id)) { cart = cart.filter(x => x !== id); toast("أُزيلت من الحجز: " + p.name); }
-  else { cart.push(id); toast("أُضيفت للحجز: " + p.name); cartBtn.classList.remove("bump"); void cartBtn.offsetWidth; cartBtn.classList.add("bump"); }
-  save(); render();
-});
-document.getElementById("cartItems").addEventListener("click", e => {
-  const b = e.target.closest("[data-del]"); if (!b) return;
-  cart = cart.filter(x => x !== b.dataset.del); save(); render();
-});
-const openCart = () => { drawer.classList.add("open"); overlay.classList.add("open"); };
-const closeCart = () => { drawer.classList.remove("open"); overlay.classList.remove("open"); };
-cartBtn.onclick = openCart;
-document.querySelectorAll("[data-cart-open]").forEach(b => b.onclick = openCart);
-overlay.onclick = closeCart;
-document.getElementById("drClose").onclick = closeCart;
-addEventListener("keydown", e => { if (e.key === "Escape") closeCart(); });
-
-/* send order -> WhatsApp */
-document.getElementById("sendOrder").addEventListener("click", () => {
-  const hint = document.getElementById("hint");
-  const v = id => document.getElementById(id).value.trim();
-  const phone = v("cPhone").replace(/\s/g, "");
-  const bad = m => { hint.textContent = m; hint.style.color = "#dc2626"; };
-  if (!cart.length) return bad("السلة فارغة.");
-  if (!v("cName") || !v("cCity") || !/^(05|9665|\+9665)\d{8}$/.test(phone)) return bad("فضلاً أدخل الاسم والحي ورقم جوال سعودي صحيح.");
-  if (!document.getElementById("cAgree").checked) return bad("فضلاً وافق على الشروط والسياسات.");
-  const items = cart.map(id => PRODUCTS.find(p => p.id === id));
-  const total = items.reduce((s, p) => s + p.price, 0);
-  const msg = `السلام عليكم، أرغب في حجز الخدمات التالية:\n\n${items.map((p, i) => `${i + 1}. ${p.name} — ${priceTxt(p)}`).join("\n")}\n\nالإجمالي التقديري: ${fmt(total)} ر.س${items.some(p => !p.price) ? " + خدمات بعد المعاينة" : ""}\n\n• الاسم: ${v("cName")}\n• الجوال: ${phone}\n• الحي / الموقع: ${v("cCity")}\n• التاريخ المفضّل: ${v("cDate") || "—"}\n• ملاحظات: ${v("cNotes") || "—"}`;
-  window.open(waLink(msg), "_blank");
-  hint.textContent = "تم تجهيز حجزك ✓ أكمل الإرسال من واتساب.";
-  hint.style.color = "#16a34a";
-  cart = []; save(); render(); document.getElementById("checkout").reset();
-});
-
-/* dialogs */
-document.addEventListener("click", e => {
-  const o = e.target.closest("[data-open]"); if (!o) return;
-  e.preventDefault(); document.getElementById(o.dataset.open).showModal();
-});
-document.querySelectorAll("dialog").forEach(d => {
-  d.querySelector("[data-close]").onclick = () => d.close();
-  d.addEventListener("click", e => { if (e.target === d) d.close(); });
-});
-
 /* nav */
-const nav = document.getElementById("nav"), toTop = document.getElementById("toTop"), links = document.getElementById("navLinks");
+const nav = document.getElementById("nav"), toTop = document.getElementById("toTop");
+const links = document.getElementById("navLinks");
 document.getElementById("menuBtn").onclick = () => links.classList.toggle("open");
-links.addEventListener("click", e => { if (e.target.tagName === "A") links.classList.remove("open"); });
+links.querySelectorAll("a").forEach(a => a.onclick = () => links.classList.remove("open"));
+const sections = [...document.querySelectorAll("section[id]")];
 addEventListener("scroll", () => {
-  nav.classList.toggle("scrolled", scrollY > 10);
-  toTop.classList.toggle("show", scrollY > 600);
+  const y = scrollY;
+  nav.classList.toggle("scrolled", y > 30);
+  toTop.classList.toggle("show", y > 600);
+  let cur = "home";
+  sections.forEach(s => { if (y >= s.offsetTop - 140) cur = s.id; });
+  links.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
 }, { passive: true });
 toTop.onclick = () => scrollTo({ top: 0 });
 
 /* reveal + counters */
-function countUp(el) {
-  const target = +el.dataset.count, suffix = el.dataset.suffix || "", t0 = performance.now();
-  const step = t => { const p = Math.min((t - t0) / 1300, 1); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix; if (p < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-}
-const io = new IntersectionObserver(es => es.forEach(en => {
+const io = new IntersectionObserver(entries => entries.forEach(en => {
   if (!en.isIntersecting) return;
   en.target.classList.add("in");
   en.target.querySelectorAll("[data-count]").forEach(countUp);
   io.unobserve(en.target);
 }), { threshold: .12 });
 document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
+function countUp(el) {
+  const target = +el.dataset.count, suffix = el.dataset.suffix || "", t0 = performance.now();
+  const step = t => {
+    const p = Math.min((t - t0) / 1400, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString("ar-SA") + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 
-render();
+/* typing code */
+const codeHTML = [
+  '<span class="c">// مشروعك القادم يبدأ من هنا</span>',
+  '<span class="k">const</span> <span class="n">project</span> = {',
+  '  name: <span class="s">"متجرك الإلكتروني"</span>,',
+  '  design: <span class="s">"عصري ومتجاوب"</span>,',
+  '  payments: [<span class="s">"mada"</span>, <span class="s">"ApplePay"</span>],',
+  '  security: <span class="k">true</span>,',
+  '  support: <span class="s">"24/7"</span>',
+  '};',
+  '',
+  '<span class="k">await</span> <span class="f">launch</span>(project); <span class="c">// 🚀</span>'
+];
+const pre = document.getElementById("code");
+let line = 0;
+(function typeLine() {
+  if (line >= codeHTML.length) { pre.insertAdjacentHTML("beforeend", '<span class="caret"></span>'); return; }
+  pre.insertAdjacentHTML("beforeend", codeHTML[line++] + "\n");
+  setTimeout(typeLine, 280);
+})();
+
+/* marquee duplicate for seamless loop */
+const mq = document.getElementById("marquee"); mq.innerHTML += mq.innerHTML;
+
+/* service buttons preselect */
+document.querySelectorAll("[data-service]").forEach(b => b.addEventListener("click", () => {
+  document.getElementById("fService").value = b.dataset.service;
+}));
+
+/* modals */
+document.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", e => {
+  e.preventDefault(); document.getElementById(el.dataset.open).showModal();
+}));
+document.querySelectorAll("dialog").forEach(d => {
+  d.querySelector("[data-close]").onclick = () => d.close();
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+});
+
+/* order form -> WhatsApp */
+document.getElementById("orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, hint = document.getElementById("formHint");
+  const v = id => document.getElementById(id).value.trim();
+  const phone = v("fPhone").replace(/\s/g, "");
+  if (!v("fName") || !v("fService") || !v("fDesc") || !/^(05|9665|\+9665)\d{8}$/.test(phone)) {
+    hint.textContent = "فضلاً أكمل الحقول المطلوبة وأدخل رقم جوال سعودي صحيح.";
+    hint.style.color = "#dc2626"; return;
+  }
+  if (!document.getElementById("fAgree").checked) {
+    hint.textContent = "فضلاً وافق على الشروط والسياسات للمتابعة.";
+    hint.style.color = "#dc2626"; return;
+  }
+  const msg = `السلام عليكم، أرغب في طلب خدمة:\n\n• الاسم: ${v("fName")}\n• الجوال: ${phone}\n• البريد: ${v("fEmail") || "—"}\n• الخدمة: ${v("fService")}\n• وصف المشروع: ${v("fDesc")}`;
+  window.open(waLink(msg), "_blank");
+  hint.textContent = "تم تجهيز طلبك ✓ أكمل الإرسال من واتساب.";
+  hint.style.color = "#16a34a";
+  f.reset();
+});
 </script>
 </body>
 </html>
